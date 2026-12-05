@@ -152,6 +152,10 @@
       "binding_url": "bindings_knuckles.json"
     },
     {
+      "controller_type": "frame_controller",
+      "binding_url": "bindings_frame.json"
+    },
+    {
       "controller_type": "vive_controller",
       "binding_url": "bindings_vive.json"
     }
