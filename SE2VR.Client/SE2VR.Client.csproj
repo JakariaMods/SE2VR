@@ -160,6 +160,9 @@
       <None Update="bindings_frame.json">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </None>
+      <None Update="bindings_touch.json">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
       <None Update="bindings_vive.json">
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </None>

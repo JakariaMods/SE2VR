@@ -143,16 +143,12 @@
         },
         {
           "inputs": {
-            "double": {
-              "output": "/actions/default/in/togglejetpack"
-            },
-            "held": {
+            "click": {
               "output": "/actions/default/in/moveup"
             }
           },
           "mode": "button",
-          "parameters": {},
-          "path": "/user/hand/left/input/dpad_up"
+          "path": "/user/hand/left/input/bumper"
         },
         {
           "inputs": {
@@ -191,36 +187,30 @@
         },
         {
           "inputs": {
+            "click": {
+              "output": "/actions/default/in/MoveDown"
+            }
+          },
+          "mode": "button",
+          "path": "/user/hand/right/input/bumper"
+        },
+        {
+          "inputs": {
             "value": {
               "output": "/actions/default/in/CycleToolbarTile"
             }
           },
           "mode": "scalar_constant",
           "parameters": {},
-          "path": "/user/hand/right/input/bumper"
-        },
-        {
-          "inputs": {
-            "click": {
-              "output": "/actions/default/in/MoveDown"
-            }
-          },
-          "mode": "button",
-          "path": "/user/hand/left/input/dpad_down"
-        },
-        {
-          "inputs": {
-            "click": {
-              "output": "/actions/default/in/ToggleJetpack"
-            }
-          },
-          "mode": "button",
           "path": "/user/hand/right/input/x"
         },
         {
           "inputs": {
             "click": {
               "output": "/actions/default/in/MoveUp"
+            },
+            "double": {
+              "output": "/actions/default/in/ToggleJetpack"
             }
           },
           "mode": "button",
@@ -242,7 +232,7 @@
             }
           },
           "mode": "button",
-          "path": "/user/hand/left/input/dpad_left"
+          "path": "/user/hand/left/input/dpad_up"
         }
       ]
     },
