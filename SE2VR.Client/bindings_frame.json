@@ -152,6 +152,15 @@
         },
         {
           "inputs": {
+            "double": {
+              "output": "/actions/default/in/ToggleJetpack"
+            }
+          },
+          "mode": "button",
+          "path": "/user/hand/left/input/bumper"
+        },
+        {
+          "inputs": {
             "east": {
               "output": "/actions/default/in/rollright"
             },
