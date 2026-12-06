@@ -153,11 +153,18 @@
             },
             {
                "inputs" : {
+                  "click" : {
+                     "output" : "/actions/default/in/moveup"
+                  }
+               },
+               "mode" : "button",
+               "parameters" : {},
+               "path" : "/user/hand/right/input/application_menu"
+            },
+            {
+               "inputs" : {
                   "double" : {
                      "output" : "/actions/default/in/togglejetpack"
-                  },
-                  "held" : {
-                     "output" : "/actions/default/in/moveup"
                   }
                },
                "mode" : "button",
