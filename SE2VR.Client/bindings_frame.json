@@ -208,7 +208,13 @@
           "inputs": {
             "click": {
               "output": "/actions/default/in/MoveUp"
-            },
+            }
+          },
+          "mode": "button",
+          "path": "/user/hand/right/input/a"
+        },
+        {
+          "inputs": {
             "double": {
               "output": "/actions/default/in/ToggleJetpack"
             }
