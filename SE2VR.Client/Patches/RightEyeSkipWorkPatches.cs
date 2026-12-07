@@ -1,6 +1,6 @@
 using System.Reflection;
 using HarmonyLib;
-using SE2VR.Client.EngineComponents;
+using SE2VR.Client.Core.Render;
 
 namespace SE2VR.Client.Patches;
 

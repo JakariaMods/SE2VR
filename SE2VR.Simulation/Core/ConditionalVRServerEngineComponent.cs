@@ -1,8 +1,8 @@
 ﻿using Keen.VRage.Core.EngineComponents;
 using Keen.VRage.Core.Game.Systems;
-using SE2VR.Simulation.SessionComponents;
+using SE2VR.Simulation.GameSystems;
 
-namespace SE2VR.Simulation.EngineComponents;
+namespace SE2VR.Simulation.Core;
 
 /// <summary>
 /// Injects server components to the server session if needed.

@@ -26,7 +26,7 @@ using Keen.VRage.Physics.Data;
 using Keen.VRage.Physics.Queries;
 using SE2VR.Simulation.Configurations;
 
-namespace SE2VR.Simulation.SessionComponents;
+namespace SE2VR.Simulation.GameSystems;
 
 /// <summary>
 /// Server component that allows a player to grab and move any physical object.

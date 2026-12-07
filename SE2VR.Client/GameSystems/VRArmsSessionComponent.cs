@@ -11,10 +11,11 @@ using Keen.VRage.DCS.Annotations;
 using Keen.VRage.Library.Mathematics;
 using Keen.VRage.Library.Reflection.DependencyInjections;
 using SE2VR.Client.Configurations;
-using SE2VR.Client.EngineComponents;
+using SE2VR.Client.Core;
+using SE2VR.Client.Input;
 using static SE2VR.Client.Configurations.VRArmsConfiguration;
 
-namespace SE2VR.Client.SessionComponents;
+namespace SE2VR.Client.GameSystems;
 
 /// <summary>
 /// Session component that poses the arms, fingers and head of the controlled character

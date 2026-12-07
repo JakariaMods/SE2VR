@@ -11,6 +11,8 @@ using Keen.VRage.Library.Reflection.DependencyInjections;
 using Keen.VRage.Library.Utils;
 using Keen.VRage.Render.Options;
 using OpenVRAPI;
+using SE2VR.Client.Core;
+using SE2VR.Client.Core.Render;
 using SE2VR.Client.Patches;
 using SE2VR.Client.Wrappers;
 using SE2VR.Simulation;
@@ -18,7 +20,7 @@ using Valve.VR;
 using Vortice.Direct3D12;
 using Vortice.DXGI;
 
-namespace SE2VR.Client.EngineComponents;
+namespace SE2VR.Client.Core.Render;
 
 /// <summary>
 /// Manage the rendering of the HMD

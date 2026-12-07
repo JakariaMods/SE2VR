@@ -6,10 +6,10 @@ using Keen.VRage.Core.Game.Components;
 using Keen.VRage.Core.Systems;
 using Keen.VRage.DCS.Annotations;
 using Keen.VRage.Library.Reflection.DependencyInjections;
-using SE2VR.Client.EngineComponents;
-using static SE2VR.Client.EngineComponents.OpenVREngineComponent;
+using SE2VR.Client.Core;
+using static SE2VR.Client.Core.OpenVREngineComponent;
 
-namespace SE2VR.Client.SessionComponents;
+namespace SE2VR.Client.GameSystems;
 
 /// <summary>
 /// Client session component for automatically making the player crouch when the HMD height is beneath a certain value

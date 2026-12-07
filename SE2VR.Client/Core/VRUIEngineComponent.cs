@@ -10,13 +10,15 @@ using Keen.VRage.Library.Mathematics;
 using Keen.VRage.Library.Reflection.DependencyInjections;
 using Keen.VRage.UI.EngineComponents;
 using OpenVRAPI;
+using SE2VR.Client.Core.Render;
+using SE2VR.Client.Input;
 using SE2VR.Client.Patches;
 using SE2VR.Client.Wrappers;
 using Valve.VR;
 using Vortice.Direct3D12;
 using Vortice.DXGI;
 
-namespace SE2VR.Client.EngineComponents;
+namespace SE2VR.Client.Core;
 
 /// <summary>
 /// Engine component for VR UI interaction and render

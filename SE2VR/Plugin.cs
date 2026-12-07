@@ -2,9 +2,11 @@
 using Keen.VRage.Core.EngineComponents;
 using Keen.VRage.Core.Plugins;
 using Keen.VRage.Core.Project;
-using SE2VR.Client.EngineComponents;
+using SE2VR.Client.Core;
+using SE2VR.Client.Core.Render;
+using SE2VR.Client.Input;
 using SE2VR.Simulation;
-using SE2VR.Simulation.EngineComponents;
+using SE2VR.Simulation.Core;
 using Valve.VR;
 
 namespace SE2VR;

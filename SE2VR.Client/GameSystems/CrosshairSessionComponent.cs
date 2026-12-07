@@ -20,7 +20,7 @@ using Keen.VRage.Physics.Queries;
 using Keen.VRage.Render.Contracts;
 using Keen.VRage.Render.Data;
 
-namespace SE2VR.Client.SessionComponents;
+namespace SE2VR.Client.GameSystems;
 
 /// <summary>
 /// Component for rendering a copy of the paint tool crosshair at the interaction point of every other tool

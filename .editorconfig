@@ -79,3 +79,13 @@ tab_width = 4
 indent_size = 4
 end_of_line = crlf
 dotnet_style_object_initializer = true:suggestion
+
+[**/Migrations/**]
+dotnet_diagnostic.KN002.severity = none # file may only contain single type
+dotnet_diagnostic.KN034.severity = none # namespace does not correspond to file location
+dotnet_diagnostic.KN035.severity = none # missing doc for public members
+dotnet_diagnostic.KN015.severity = none # max file length
+dotnet_diagnostic.KN040.severity = none # missing doc comment
+
+[{**/Patches/**,**/Wrappers/**}]
+dotnet_diagnostic.KN023.severity = none # avoid keeping state in static member/property

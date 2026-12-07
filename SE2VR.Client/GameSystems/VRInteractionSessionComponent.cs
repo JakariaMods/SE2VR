@@ -31,11 +31,12 @@ using Keen.VRage.Multiplayer.Sessions;
 using Keen.VRage.Physics;
 using Keen.VRage.Physics.Queries;
 using SE2VR.Client.Configurations;
-using SE2VR.Client.EngineComponents;
+using SE2VR.Client.Core;
+using SE2VR.Client.Input;
 using Valve.VR;
 using Buffer = Keen.VRage.Library.Memory.Buffer;
 
-namespace SE2VR.Client.SessionComponents;
+namespace SE2VR.Client.GameSystems;
 
 /// <summary>
 /// Session component that replaces the vanilla interaction with a system that works for tracked hands. Only exists in <see cref="ControlMode.Motion"/>, where the vanilla interactor is patched off

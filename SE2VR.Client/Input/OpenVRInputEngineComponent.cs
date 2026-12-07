@@ -14,12 +14,12 @@ using Keen.VRage.Library.Diagnostics;
 using Keen.VRage.Library.Extensions;
 using Keen.VRage.Library.Mathematics;
 using Keen.VRage.Library.Reflection.DependencyInjections;
-using SE2VR.Client.Input;
+using SE2VR.Client.Core;
 using Valve.VR;
 using static SE2VR.Client.Configurations.VRArmsConfiguration;
-using static SE2VR.Client.EngineComponents.OpenVREngineComponent;
+using static SE2VR.Client.Core.OpenVREngineComponent;
 
-namespace SE2VR.Client.EngineComponents;
+namespace SE2VR.Client.Input;
 
 /// <summary>
 /// Component responsible for handling/invoking VR input.

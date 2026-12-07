@@ -7,7 +7,7 @@ using Keen.VRage.Render.EngineComponents;
 using SE2VR.Client.Configurations;
 using SE2VR.Client.Patches;
 
-namespace SE2VR.Client.EngineComponents;
+namespace SE2VR.Client.Core;
 
 /// <summary>
 /// Session component that desaturates the world while it is loading

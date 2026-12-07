@@ -9,9 +9,9 @@ using Keen.VRage.Game.Components.Models;
 using Keen.VRage.Library.Collections.Readers;
 using Keen.VRage.Library.Reflection.DependencyInjections;
 using Keen.VRage.Multiplayer.Annotations;
-using SE2VR.Simulation.Components;
+using SE2VR.Simulation.WorldObjects.Shared;
 
-namespace SE2VR.Client.Components;
+namespace SE2VR.Client.WorldObjects.Shared.Render;
 
 /// <summary>
 /// Component that plays a pickup sound when <see cref="InventorySlotsInsertServerComponent"/> grabs an item

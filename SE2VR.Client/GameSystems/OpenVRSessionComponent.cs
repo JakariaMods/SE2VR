@@ -30,12 +30,14 @@ using Keen.VRage.Library.Mathematics;
 using Keen.VRage.Library.Reflection.DependencyInjections;
 using Keen.VRage.Render.Options;
 using SE2VR.Client.Configurations;
-using SE2VR.Client.EngineComponents;
+using SE2VR.Client.Core;
+using SE2VR.Client.Core.Render;
+using SE2VR.Client.Input;
 using SE2VR.Client.Patches;
 using SE2VR.Simulation;
 using SE2VR.Simulation.Configurations;
 
-namespace SE2VR.Client.SessionComponents;
+namespace SE2VR.Client.GameSystems;
 
 /// <summary>
 /// Component that is responsible for updating the <see cref="OpenVREngineComponent"/>

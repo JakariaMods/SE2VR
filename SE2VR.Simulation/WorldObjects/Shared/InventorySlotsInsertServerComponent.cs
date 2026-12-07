@@ -18,7 +18,7 @@ using Keen.VRage.Physics;
 using Keen.VRage.Physics.Queries;
 using Buffer = Keen.VRage.Library.Memory.Buffer;
 
-namespace SE2VR.Simulation.Components;
+namespace SE2VR.Simulation.WorldObjects.Shared;
 
 /// <summary>
 /// <see cref="InventorySlotsInsertServerComponent"/>
