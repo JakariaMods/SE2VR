@@ -278,7 +278,7 @@ public partial class VRUIEngineComponent : EngineComponent
         if (!_menuVisible || _drawingUI)
             return (true, target);
 
-        if (VRRenderEngineComponent.Instance?.IsRightEye == true)
+        if (RightEyeSkipWorkPatch.IsRightEye)
             return (false, target); //Only draw once per frame
 
         _textureIndex = (_textureIndex + 1) % _textures.Length;

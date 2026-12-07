@@ -10,6 +10,11 @@ namespace SE2VR.Client.Patches;
 [HarmonyPatch]
 public static class RightEyeSkipWorkPatch
 {
+    /// <summary>
+    /// Set by <see cref="VRRenderEngineComponent"/> while the right eye is being drawn
+    /// </summary>
+    public static bool IsRightEye;
+
     static IEnumerable<MethodBase> TargetMethods()
     {
         yield return AccessTools.Method("Keen.VRage.Render12.LightingStage.CascadeShadowsContext:FlushUpdates");
@@ -19,5 +24,5 @@ public static class RightEyeSkipWorkPatch
     }
 
     [HarmonyPrefix]
-    static bool Prefix() => VRRenderEngineComponent.Instance?.IsRightEye != true;
+    static bool Prefix() => !IsRightEye;
 }

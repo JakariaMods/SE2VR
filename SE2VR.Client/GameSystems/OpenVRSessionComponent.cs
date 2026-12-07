@@ -35,7 +35,7 @@ using SE2VR.Client.Core.Render;
 using SE2VR.Client.Input;
 using SE2VR.Client.Patches;
 using SE2VR.Simulation;
-using SE2VR.Simulation.Configurations;
+using SE2VR.Simulation.GameSystems;
 
 namespace SE2VR.Client.GameSystems;
 

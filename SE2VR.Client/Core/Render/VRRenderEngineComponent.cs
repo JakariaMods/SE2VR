@@ -11,8 +11,6 @@ using Keen.VRage.Library.Reflection.DependencyInjections;
 using Keen.VRage.Library.Utils;
 using Keen.VRage.Render.Options;
 using OpenVRAPI;
-using SE2VR.Client.Core;
-using SE2VR.Client.Core.Render;
 using SE2VR.Client.Patches;
 using SE2VR.Client.Wrappers;
 using SE2VR.Simulation;
@@ -27,12 +25,8 @@ namespace SE2VR.Client.Core.Render;
 /// </summary>
 public partial class VRRenderEngineComponent : EngineComponent
 {
-    public static VRRenderEngineComponent? Instance { get; private set; }
-
     public CameraComponent? Camera;
     public Entity? Body;
-
-    public bool IsRightEye { get; private set; }
 
     [Service]
     private readonly IOptions _options;
@@ -67,7 +61,6 @@ public partial class VRRenderEngineComponent : EngineComponent
             return;
 
         Logging.Info($"Initializing {nameof(VRRenderEngineComponent)}");
-        Instance = this;
 
         OpenVR.Compositor.SetExplicitTimingMode(EVRCompositorTimingMode.Explicit_ApplicationPerformsPostPresentHandoff);
 
@@ -115,9 +108,6 @@ public partial class VRRenderEngineComponent : EngineComponent
         TemporalResourcePatch.Disposed -= _eyeContext.Unregister;
         DrawContextsResetPatch.Reset -= _eyeContext.ResetContexts;
 
-        if (Instance == this)
-            Instance = null;
-
         if (_vrOptions != null && !_vrOptions.CameraMode)
         {
             var renderOptions = _options.GetOrCreatePart<RenderDisplayOptionsPart>();
@@ -161,7 +151,7 @@ public partial class VRRenderEngineComponent : EngineComponent
     private void PreSceneDraw(MySceneDrawSystem sceneDraw, object target)
     {
         //Draw left eye
-        if (_vrOptions.CameraMode || IsRightEye)
+        if (_vrOptions.CameraMode || RightEyeSkipWorkPatch.IsRightEye)
             return;
 
         var settings = MyCoreSystems.Settings;
@@ -178,7 +168,7 @@ public partial class VRRenderEngineComponent : EngineComponent
 
     private void PostSceneDraw(MySceneDrawSystem sceneDraw, object target)
     {
-        if (IsRightEye)
+        if (RightEyeSkipWorkPatch.IsRightEye)
             return;
 
         if (_vrOptions.CameraMode)
@@ -200,7 +190,7 @@ public partial class VRRenderEngineComponent : EngineComponent
             MyCoreSystems.FlushQueues();
             MyCoreSystems.EndDraw();
             ApplyEyeViewToRender(EVREye.Eye_Right);
-            IsRightEye = true;
+            RightEyeSkipWorkPatch.IsRightEye = true;
             _eyeContext.BeginRightEye();
             _fsr.BeginRightEye(sceneDraw.Fsr);
             _dlss.BeginRightEye(sceneDraw.Dlss);
@@ -216,14 +206,14 @@ public partial class VRRenderEngineComponent : EngineComponent
         }
         finally
         {
-            if (IsRightEye)
+            if (RightEyeSkipWorkPatch.IsRightEye)
             {
                 _dlss.EndRightEye(sceneDraw.Dlss);
                 _fsr.EndRightEye(sceneDraw.Fsr);
                 _eyeContext.EndRightEye();
             }
 
-            IsRightEye = false;
+            RightEyeSkipWorkPatch.IsRightEye = false;
             MyCoreSystems.AnimationIsPaused = animationWasPaused;
             settings.RenderView = _centerView;
             settings.PreviousRenderView = _centerPreviousView;

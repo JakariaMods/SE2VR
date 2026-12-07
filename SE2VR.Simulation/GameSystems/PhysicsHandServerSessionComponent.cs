@@ -24,7 +24,6 @@ using Keen.VRage.Multiplayer.NetworkStories;
 using Keen.VRage.Physics;
 using Keen.VRage.Physics.Data;
 using Keen.VRage.Physics.Queries;
-using SE2VR.Simulation.Configurations;
 
 namespace SE2VR.Simulation.GameSystems;
 
