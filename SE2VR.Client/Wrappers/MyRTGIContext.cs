@@ -9,7 +9,7 @@ namespace SE2VR.Client.Wrappers;
 public class MyRTGIContext
 {
 #pragma warning disable KN023
-    private static readonly PropertyInfo _rtgiContextProperty;
+    private static readonly FieldInfo _rtgiContextField;
     private static readonly ConstructorInfo _constructor;
     private static readonly FieldInfo _memoryHierarchyField;
     private static readonly FieldInfo _defaultRaytracingField;
@@ -18,10 +18,10 @@ public class MyRTGIContext
     {
         get
         {
-            object? context = MyCoreSystems.DrawContexts is { } contexts ? _rtgiContextProperty.GetValue(contexts) : null;
+            object? context = MyCoreSystems.DrawContexts is { } contexts ? _rtgiContextField.GetValue(contexts) : null;
             return context != null ? new MyRTGIContext(context) : null;
         }
-        set => _rtgiContextProperty.SetValue(MyCoreSystems.DrawContexts, value!._instance);
+        set => _rtgiContextField.SetValue(MyCoreSystems.DrawContexts, value!._instance);
     }
 #pragma warning restore KN023
 
@@ -30,7 +30,7 @@ public class MyRTGIContext
     static MyRTGIContext()
     {
         var type = AccessTools.TypeByName("Keen.VRage.Render12.LightingStage.RTGIContext");
-        _rtgiContextProperty = AccessTools.Property(AccessTools.TypeByName("Keen.VRage.Render12.Core.Systems.DrawContextManager"), "RTGIContext");
+        _rtgiContextField = AccessTools.Field(AccessTools.TypeByName("Keen.VRage.Render12.Core.Systems.DrawContextManager"), "_rtgiContext");
         _memoryHierarchyField = AccessTools.Field(AccessTools.TypeByName("Keen.VRage.Render12.Core.CoreSystems"), "MemoryHierarchy");
         _defaultRaytracingField = AccessTools.Field(_memoryHierarchyField.FieldType, "DefaultRaytracing");
         _constructor = AccessTools.GetDeclaredConstructors(type).Single();
