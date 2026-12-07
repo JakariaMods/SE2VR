@@ -8,10 +8,8 @@ namespace SE2VR.Client.Wrappers;
 /// </summary>
 public static class MyIRCacheResources
 {
-#pragma warning disable KN023
     private static readonly FieldInfo _irCacheResourcesField;
     private static readonly FieldInfo _gridSettingsFrameIdField;
-#pragma warning restore KN023
 
     static MyIRCacheResources()
     {

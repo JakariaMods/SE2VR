@@ -9,9 +9,7 @@ namespace SE2VR.Client.Wrappers;
 /// </summary>
 public class MyDeviceContext(object? obj)
 {
-#pragma warning disable KN023
     private static readonly FieldInfo _directQueueField;
-#pragma warning restore KN023
 
     static MyDeviceContext()
     {

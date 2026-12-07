@@ -10,13 +10,11 @@ namespace SE2VR.Client.Wrappers;
 /// </summary>
 public class MyDlss(object? obj) : IMyUpscaler
 {
-#pragma warning disable KN023
     private static readonly FieldInfo _contextField;
     private static readonly FieldInfo _contextRenderSizeField;
     private static readonly FieldInfo _contextDisplaySizeField;
     private static readonly FieldInfo _contextQualityField;
     private static readonly MethodInfo _disposeContextMethod;
-#pragma warning restore KN023
 
     public object? Context
     {

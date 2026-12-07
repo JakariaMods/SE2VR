@@ -9,11 +9,9 @@ namespace SE2VR.Client.Wrappers;
 /// </summary>
 public class MyTemporalResource(object obj)
 {
-#pragma warning disable KN023
     private static readonly FieldInfo _resource0Field;
     private static readonly FieldInfo _resource1Field;
     private static readonly FieldInfo _swappedField;
-#pragma warning restore KN023
 
     public static readonly Type Type;
 

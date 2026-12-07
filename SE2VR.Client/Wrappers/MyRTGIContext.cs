@@ -8,7 +8,6 @@ namespace SE2VR.Client.Wrappers;
 /// </summary>
 public class MyRTGIContext
 {
-#pragma warning disable KN023
     private static readonly FieldInfo _rtgiContextField;
     private static readonly ConstructorInfo _constructor;
     private static readonly FieldInfo _memoryHierarchyField;
@@ -23,7 +22,6 @@ public class MyRTGIContext
         }
         set => _rtgiContextField.SetValue(MyCoreSystems.DrawContexts, value!._instance);
     }
-#pragma warning restore KN023
 
     private readonly object _instance;
 

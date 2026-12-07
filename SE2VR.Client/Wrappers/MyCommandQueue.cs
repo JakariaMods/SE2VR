@@ -11,9 +11,7 @@ namespace SE2VR.Client.Wrappers;
 public class MyCommandQueue(object? obj)
 {
 
-#pragma warning disable KN023
     private static readonly FieldInfo _d3dQueueField;
-#pragma warning restore KN023
 
     public bool IsValid => obj != null;
 

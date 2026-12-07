@@ -9,7 +9,6 @@ namespace SE2VR.Client.Wrappers;
 /// </summary>
 public static class MyCoreSystems
 {
-#pragma warning disable KN023
     private static readonly FieldInfo _deviceContextField;
     private static readonly FieldInfo _sceneDrawSystemField;
     private static readonly FieldInfo _settingsField;
@@ -31,7 +30,6 @@ public static class MyCoreSystems
     private static readonly MethodInfo _drawContextsEndDrawMethod;
     private static readonly FieldInfo _mainUISystemField;
     private static readonly MethodInfo _mainUISystemDoWorkMethod;
-#pragma warning restore KN023
 
     public static MyDeviceContext DeviceContext => new(_deviceContextField.GetValue(null));
     public static MySceneDrawSystem SceneDrawSystem => new(_sceneDrawSystemField.GetValue(null));

@@ -9,12 +9,10 @@ namespace SE2VR.Client.Wrappers;
 /// </summary>
 public class MySceneDrawSystem(object? obj)
 {
-#pragma warning disable KN023
     private static readonly MethodInfo _drawMethod;
     private static readonly FieldInfo _upsamplingJobField;
     private static readonly FieldInfo _fsrField;
     private static readonly FieldInfo _dlssField;
-#pragma warning restore KN023
 
     public MyFsr Fsr => new(_upsamplingJobField.GetValue(obj) is { } job ? _fsrField.GetValue(job) : null);
 

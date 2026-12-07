@@ -9,7 +9,6 @@ namespace SE2VR.Client.Wrappers;
 public static class MyRayTracingScene
 {
 
-#pragma warning disable KN023
     private static readonly FieldInfo _rayTracingSceneField;
     private static readonly FieldInfo _tlasBuffersField;
 
@@ -18,7 +17,6 @@ public static class MyRayTracingScene
         get => _rayTracingSceneField.GetValue(null) is { } scene ? _tlasBuffersField.GetValue(scene) : null;
         set => _tlasBuffersField.SetValue(_rayTracingSceneField.GetValue(null), value);
     }
-#pragma warning restore KN023
 
     static MyRayTracingScene()
     {

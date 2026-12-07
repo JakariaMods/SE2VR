@@ -10,11 +10,9 @@ namespace SE2VR.Client.Wrappers;
 /// </summary>
 public class MyCommandList(object? obj) : IDisposable
 {
-#pragma warning disable KN023
     private static readonly MethodInfo _copyResourceMethod;
     private static readonly MethodInfo _explicitStateTransitionMethod;
     private static readonly MethodInfo _clearRenderTargetViewMethod;
-#pragma warning restore KN023
 
     public object Instance => obj!;
 

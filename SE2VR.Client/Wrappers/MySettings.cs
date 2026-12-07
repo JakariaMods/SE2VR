@@ -9,12 +9,10 @@ namespace SE2VR.Client.Wrappers;
 /// </summary>
 public class MySettings(object? obj)
 {
-#pragma warning disable KN023
     private static readonly FieldInfo _renderViewField;
     private static readonly FieldInfo _previousRenderViewField;
     private static readonly MethodInfo _onBeginDrawMethod;
     private static readonly MethodInfo _onEndDrawMethod;
-#pragma warning restore KN023
 
     public MyRenderView RenderView
     {

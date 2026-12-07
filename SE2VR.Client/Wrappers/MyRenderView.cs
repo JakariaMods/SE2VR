@@ -11,7 +11,6 @@ namespace SE2VR.Client.Wrappers;
 /// </summary>
 public class MyRenderView(object box)
 {
-#pragma warning disable KN023
     private static readonly PropertyInfo _invViewDProperty;
     private static readonly PropertyInfo _nearClippingProperty;
     private static readonly PropertyInfo _farClippingProperty;
@@ -25,7 +24,6 @@ public class MyRenderView(object box)
     private static readonly FieldInfo _cameraSpeedBufferField;
     private static readonly FieldInfo _lastFrameCameraPositionWithCutsField;
     private static readonly FieldInfo[] _temporalFields;
-#pragma warning restore KN023
 
     public object Box => box;
 
