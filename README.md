@@ -27,19 +27,21 @@ https://www.youtube.com/watch?v=B1hnT4PmXbg
 
 **Please note that this plugin does not auto-update, and is likely to break between updates.**
 
-# Supported Headsets
+# Tested/Supported Headsets
 
 * HTC Vive
 
-* Everything else is untested, please submit pull requests with fixes if it does not work with your headset
+* Oculus Quest
 
-# Supported controllers
+* Steam Frame
 
-* Valve Index (Mapped, recommended)
+# Tested/Supported controllers
 
-* HTC Vive (Mapped, not recommended due to missing buttons)
+* Valve Index
 
-* Everything else is untested, please submit pull requests with mappings if you want
+* HTC Vive
+
+* Oculus Touch
 
 # How to play
 
