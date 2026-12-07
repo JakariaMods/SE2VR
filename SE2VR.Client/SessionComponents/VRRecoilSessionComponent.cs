@@ -11,7 +11,7 @@ using SE2VR.Client.Configurations;
 using SE2VR.Client.Patches;
 using Valve.VR;
 
-namespace SE2VR.Client.Components;
+namespace SE2VR.Client.SessionComponents;
 
 /// <summary>
 /// Session component that rotates the hands when a gun is fired (instead of the body/camera in vanilla)

@@ -12,12 +12,12 @@ using Keen.VRage.Library.Diagnostics;
 using Keen.VRage.Library.Mathematics;
 using Keen.VRage.Library.Reflection.DependencyInjections;
 using OpenVRAPI;
-using SE2VR.Client.Input;
 using SE2VR.Client.Patches;
+using SE2VR.Client.SessionComponents;
 using SE2VR.Simulation;
 using Valve.VR;
 
-namespace SE2VR.Client.Components;
+namespace SE2VR.Client.EngineComponents;
 
 /// <summary>
 /// Engine component responsible for handling the lifetime of <see cref="OpenVR"/>. Why doesn't DI work for this?

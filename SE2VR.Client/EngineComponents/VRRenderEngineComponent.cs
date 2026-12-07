@@ -18,7 +18,7 @@ using Valve.VR;
 using Vortice.Direct3D12;
 using Vortice.DXGI;
 
-namespace SE2VR.Client.Components;
+namespace SE2VR.Client.EngineComponents;
 
 /// <summary>
 /// Manage the rendering of the HMD

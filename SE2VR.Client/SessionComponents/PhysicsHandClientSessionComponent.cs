@@ -8,10 +8,10 @@ using Keen.VRage.DCS.Components;
 using Keen.VRage.Library.Reflection.DependencyInjections;
 using Keen.VRage.Multiplayer.Sessions;
 using SE2VR.Client.Configurations;
-using SE2VR.Client.Input;
-using static SE2VR.Simulation.Components.PhysicsHandServerSessionComponent;
+using SE2VR.Client.EngineComponents;
+using static SE2VR.Simulation.SessionComponents.PhysicsHandServerSessionComponent;
 
-namespace SE2VR.Client.Components;
+namespace SE2VR.Client.SessionComponents;
 
 /// <summary>
 /// Client session component that syncs hand grips and grab inputs to the server

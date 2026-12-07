@@ -9,7 +9,7 @@ using Keen.VRage.Library.Reflection.DependencyInjections;
 using SE2VR.Simulation;
 using Valve.VR;
 
-namespace SE2VR.Client.Components;
+namespace SE2VR.Client.SessionComponents;
 
 /// <summary>
 /// Session component for vibrating the controllers based on current camera shakes/inputs

@@ -12,7 +12,7 @@ using Keen.VRage.Library.Definitions;
 using Keen.VRage.Library.Reflection.DependencyInjections;
 using SE2VR.Simulation;
 
-namespace SE2VR.Client.Components;
+namespace SE2VR.Client.SessionComponents;
 
 /// <summary>
 /// Session component that hides the body of the controlled character (except the hands)

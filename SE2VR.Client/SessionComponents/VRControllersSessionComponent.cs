@@ -10,9 +10,10 @@ using Keen.VRage.Game.Client.Render;
 using Keen.VRage.Game.Components.Models;
 using Keen.VRage.Library.Definitions;
 using Keen.VRage.Library.Reflection.DependencyInjections;
+using SE2VR.Client.EngineComponents;
 using SE2VR.Simulation;
 
-namespace SE2VR.Client.Components;
+namespace SE2VR.Client.SessionComponents;
 
 /// <summary>
 /// Session component that renders the VR controller models at the tracked hands.

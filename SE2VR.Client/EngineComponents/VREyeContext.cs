@@ -1,6 +1,6 @@
 using SE2VR.Client.Wrappers;
 
-namespace SE2VR.Client.Components;
+namespace SE2VR.Client.EngineComponents;
 
 /// <summary>
 /// Gives the right eye its own context/history for temporal effects
