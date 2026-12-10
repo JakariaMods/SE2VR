@@ -1,0 +1,14 @@
+{
+  "$Bundles": {
+    "SE2VR.Client": "1.1.8.1",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.84"
+  },
+  "$Type": "SE2VR.Client:SE2VR.Client.WorldObjects.Character.VRControllerRenderDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "5b0c6f1e-8d2a-4e37-9a41-2c7d3e8f6a15",
+    "LeftControllerModel": "7cf5684a-9a0a-4432-90d5-4c1919f407ce",
+    "RightControllerModel": "3e14b273-42f2-4813-921a-1d375030d034",
+    "AlwaysVisible": false
+  }
+}

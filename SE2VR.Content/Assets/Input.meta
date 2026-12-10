@@ -1,0 +1,15 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.84",
+    "SE2VR": "1.1.8.1",
+    "SE2VR.Client": "1.1.8.1",
+    "SE2VR.Simulation": "1.1.8.1",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.84"
+  },
+  "$Type": "VRage:Keen.VRage.ContentPipeline.Metafiles.MetaData",
+  "$Value": {
+    "AssetID": "7b6069e3-9060-4631-b809-7799ce772d2e",
+    "InternalItems": []
+  }
+}

@@ -1,23 +1,21 @@
+using Keen.Game2.Client.GameSystems;
 using Keen.Game2.Client.GameSystems.Render;
 using Keen.Game2.Client.WorldObjects.Character;
-using Keen.Game2.Simulation.WorldObjects.Characters;
 using Keen.VRage.Animation.Client;
 using Keen.VRage.Core.EngineComponents;
-using Keen.VRage.Core.Game.Components;
 using Keen.VRage.Core.Game.Systems;
-using Keen.VRage.Core.Game.Utils;
 using Keen.VRage.DCS.Annotations;
 using Keen.VRage.DCS.Components;
 using Keen.VRage.Library.Definitions;
 using Keen.VRage.Library.Reflection.DependencyInjections;
 using SE2VR.Simulation;
 
-namespace SE2VR.Client.GameSystems;
+namespace SE2VR.Client.WorldObjects.Character;
 
 /// <summary>
-/// Session component that hides the body of the controlled character (except the hands)
+/// Component on the character input handler that hides the body of the controlled character (except the hands)
 /// </summary>
-public partial class VRBodyHidingSessionComponent : SessionComponent, IInSceneListener
+public partial class VRBodyHidingComponent : Component, IInSceneListener
 {
     /// <summary>
     /// Preset that hides every body part except the gloves
@@ -34,17 +32,14 @@ public partial class VRBodyHidingSessionComponent : SessionComponent, IInSceneLi
     [Service]
     private readonly IOptions _options;
 
-    [Service]
-    private readonly OpenVRSessionComponent _vrSession;
+    [Component]
+    private readonly EntityAdapterComponent _adapter;
 
     private PresetIdTypeDefinition? _hideBodyPreset;
-    private readonly WeakEntityReference _hiddenBody = new();
 
     [Init]
-    protected new void Init()
+    protected void Init()
     {
-        base.Init();
-
         var hideBodyPresetId = _options.GetOrCreatePart<OpenVROptions>().ShowBoots ? _hideBodyShowBootsPresetId : _hideBodyPresetId;
         if (DefinitionManager.Instance.TryGetDefinition<PresetIdTypeDefinition>(hideBodyPresetId, out var hideBodyPreset))
             _hideBodyPreset = hideBodyPreset;
@@ -52,42 +47,23 @@ public partial class VRBodyHidingSessionComponent : SessionComponent, IInSceneLi
             Logging.Error($"Body hiding preset {hideBodyPresetId} not found");
     }
 
-    [Destructor]
-    protected void Destroy()
-    {
-        _hiddenBody.Dispose();
-    }
-
     void IInSceneListener.OnBeforeRemovedFromScene()
     {
-        UpdateHiddenBody(null);
+        if (_hideBodyPreset is null)
+            return;
+
+        foreach (var strategy in _adapter.ObservedEntity.All<CharacterRenderStrategyComponent>())
+            strategy.UnhidePreset(_hideBodyPreset, this);
     }
 
     [DoNotPause]
     [RigUpdateSystem.InverseKinematicsPostRagdollWindow.Begin]
     private void Tick()
     {
-        var controlled = _vrSession.ControlledEntity.Entity;
-        UpdateHiddenBody(controlled?.TryGet<CharacterComponent>() is not null ? controlled : null);
-    }
-
-    private void UpdateHiddenBody(Entity? body)
-    {
         if (_hideBodyPreset is null)
             return;
 
-        if (_hiddenBody.Entity is { } previous && previous != body)
-        {
-            foreach (var strategy in previous.All<CharacterRenderStrategyComponent>())
-                strategy.UnhidePreset(_hideBodyPreset, this);
-        }
-
-        _hiddenBody.Entity = body;
-
-        if (body is not null)
-        {
-            foreach (var strategy in body.All<CharacterRenderStrategyComponent>())
-                strategy.HidePreset(_hideBodyPreset, this);
-        }
+        foreach (var strategy in _adapter.ObservedEntity.All<CharacterRenderStrategyComponent>())
+            strategy.HidePreset(_hideBodyPreset, this);
     }
 }

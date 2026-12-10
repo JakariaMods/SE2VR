@@ -10,13 +10,12 @@ using Keen.VRage.DCS.Components;
 using Keen.VRage.Input;
 using Keen.VRage.Library.Collections;
 using Keen.VRage.Library.Definitions;
-using Keen.VRage.Library.Diagnostics;
 using Keen.VRage.Library.Extensions;
 using Keen.VRage.Library.Mathematics;
 using Keen.VRage.Library.Reflection.DependencyInjections;
 using SE2VR.Client.Core;
+using SE2VR.Simulation.WorldObjects.Characters;
 using Valve.VR;
-using static SE2VR.Client.Configurations.VRArmsConfiguration;
 using static SE2VR.Client.Core.OpenVREngineComponent;
 
 namespace SE2VR.Client.Input;
@@ -27,10 +26,8 @@ namespace SE2VR.Client.Input;
 /// https://github.com/ValveSoftware/openvr/wiki/SteamVR-Input
 /// https://github.com/OpenVR-Advanced-Settings/OpenVR-AdvancedSettings/blob/master/docs/SteamVRInputGuide.md
 /// </summary>
-public partial class OpenVRInputEngineComponent : Component
+public partial class OpenVRInputEngineComponent : Component, ISessionConfigurator
 {
-    public static OpenVRInputEngineComponent Instance { get; private set; } = null!;
-
     private const string ACTIONS_FILE = "actions.json";
 
     /// <summary>
@@ -72,12 +69,12 @@ public partial class OpenVRInputEngineComponent : Component
     /// <summary>
     /// 0-1 curl of each finger. 0 is extended, 1 is fully closed
     /// </summary>
-    public readonly Dictionary<Finger, float> LeftFingers = new();
+    public VRFingerCurls LeftFingers { get; private set; }
 
     /// <summary>
     /// <inheritdoc cref="LeftFingers"/>
     /// </summary>
-    public readonly Dictionary<Finger, float> RightFingers = new();
+    public VRFingerCurls RightFingers { get; private set; }
 
     /// <summary>
     /// The left hand's grab (grip) is held
@@ -102,10 +99,7 @@ public partial class OpenVRInputEngineComponent : Component
     [Init]
     protected void Init()
     {
-        Assert.Null(Instance);
-        Instance = this;
-
-        if (!OpenVREngineComponent.Instance.Initalized)
+        if (!_system.Initalized)
             return;
 
         _vrOptions = _options.GetOrCreatePart<OpenVROptions>();
@@ -275,6 +269,14 @@ public partial class OpenVRInputEngineComponent : Component
 
     public ulong GetPointerAction(ETrackedControllerRole hand) => hand == ETrackedControllerRole.LeftHand ? _leftPointerAction : _rightPointerAction;
 
+    void ISessionConfigurator.ConfigureSession(SessionBuilder sessionBuilder)
+    {
+        if (sessionBuilder.IsServer)
+            return;
+
+        sessionBuilder.ExternalServices.Add(this);
+    }
+
     public void PushMappings()
     {
         _pushedActionSets = ActionSets.Select(x => new VRActiveActionSet_t
@@ -315,13 +317,13 @@ public partial class OpenVRInputEngineComponent : Component
     [OpenVRInput]
     public void UpdateInput()
     {
-        if (!OpenVREngineComponent.Instance.Initalized)
+        if (!_system.Initalized)
             return;
 
         OpenVR.Input.UpdateActionState(_pushedActionSets, (uint)Marshal.SizeOf<VRActiveActionSet_t>());
 
-        UpdateFingers(_leftSkeletonAction, LeftFingers);
-        UpdateFingers(_rightSkeletonAction, RightFingers);
+        LeftFingers = GetFingerCurls(_leftSkeletonAction);
+        RightFingers = GetFingerCurls(_rightSkeletonAction);
 
         LeftGrab = new DigitalInput().GetValue(_leftGrabAction).Active;
         RightGrab = new DigitalInput().GetValue(_rightGrabAction).Active;
@@ -410,20 +412,21 @@ public partial class OpenVRInputEngineComponent : Component
         }
     }
 
-    private static void UpdateFingers(ulong skeletonAction, Dictionary<Finger, float> curls)
+    private static VRFingerCurls GetFingerCurls(ulong skeletonAction)
     {
         VRSkeletalSummaryData_t summary = default;
         if (OpenVR.Input.GetSkeletalSummaryData(skeletonAction, EVRSummaryType.FromAnimation, ref summary) != EVRInputError.None)
-        {
-            curls.Clear();
-            return;
-        }
+            return default;
 
-        curls[Finger.Thumb] = summary.flFingerCurl0;
-        curls[Finger.Index] = summary.flFingerCurl1;
-        curls[Finger.Middle] = summary.flFingerCurl2;
-        curls[Finger.Ring] = summary.flFingerCurl3;
-        curls[Finger.Pinky] = summary.flFingerCurl4;
+        return new VRFingerCurls
+        {
+            Tracked = true,
+            Thumb = summary.flFingerCurl0,
+            Index = summary.flFingerCurl1,
+            Middle = summary.flFingerCurl2,
+            Ring = summary.flFingerCurl3,
+            Pinky = summary.flFingerCurl4
+        };
     }
 }
 

@@ -1,22 +1,25 @@
+using Keen.Game2.Client.GameSystems;
 using Keen.Game2.Client.GameSystems.PlayerControl;
 using Keen.Game2.Client.WorldObjects.Tools;
 using Keen.Game2.Simulation.WorldObjects.Weapons;
-using Keen.VRage.Core.Game.Components;
 using Keen.VRage.Core.Game.GameSystems.GameTimes;
+using Keen.VRage.Core.Game.Systems;
 using Keen.VRage.DCS.Annotations;
 using Keen.VRage.DCS.Components;
 using Keen.VRage.Library.Mathematics;
 using Keen.VRage.Library.Reflection.DependencyInjections;
 using SE2VR.Client.Configurations;
+using SE2VR.Client.GameSystems;
 using SE2VR.Client.Patches;
+using SE2VR.Simulation.WorldObjects.Characters;
 using Valve.VR;
 
-namespace SE2VR.Client.GameSystems;
+namespace SE2VR.Client.WorldObjects.Character;
 
 /// <summary>
-/// Session component that rotates the hands when a gun is fired (instead of the body/camera in vanilla)
+/// Component on the character input handler that rotates the hands when a gun is fired (instead of the body/camera in vanilla)
 /// </summary>
-public partial class VRRecoilSessionComponent : SessionComponent
+public partial class VRRecoilComponent : Component, IInSceneListener
 {
     [Configuration]
     private readonly VRRecoilConfiguration _config;
@@ -30,8 +33,8 @@ public partial class VRRecoilSessionComponent : SessionComponent
     [Service]
     private readonly ClientPlayersSessionComponent _players;
 
-    [Component(WeakDependency = true)]
-    private readonly OpenVRSessionComponent _vrSession;
+    [Component]
+    private readonly EntityAdapterComponent _adapter;
 
     private Vector2 _pendingRecoil;
     private float _recoilSecondsRemaining;
@@ -40,15 +43,12 @@ public partial class VRRecoilSessionComponent : SessionComponent
     private GunToolControllableComponent? _currentGun;
     private bool _aimDownSightsApplied;
 
-    [Init]
-    protected new void Init()
+    void IInSceneListener.OnAddedToScene()
     {
-        base.Init();
         CharacterMovementControlComponentPatch.OnRecoil += OnRecoil;
     }
 
-    [Destructor]
-    protected void Destroy()
+    void IInSceneListener.OnBeforeRemovedFromScene()
     {
         CharacterMovementControlComponentPatch.OnRecoil -= OnRecoil;
     }
@@ -64,7 +64,7 @@ public partial class VRRecoilSessionComponent : SessionComponent
 
         float amplitude = Math.Clamp(angles.Length() * pattern.ShakePowerPerRadian, 0f, 1f);
 
-        if (_vrSession.TwoHanded)
+        if (_adapter.ObservedEntity.Data.TryGet(out VRTrackingData tracking) && tracking.TwoHanded)
         {
             amplitude /= 2;
             _haptics.Vibrate(ETrackedControllerRole.LeftHand, amplitude);
@@ -104,7 +104,7 @@ public partial class VRRecoilSessionComponent : SessionComponent
         if (_currentGun == null)
             return;
 
-        if (_vrSession.TwoHanded)
+        if (_adapter.ObservedEntity.Data.TryGet(out VRTrackingData tracking) && tracking.TwoHanded)
         {
             if (!_currentGun.IsAimingDownSights())
                 _currentGun.RequestAimDownSights(true);

@@ -1,0 +1,73 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.84",
+    "SE2VR": "1.1.8.1",
+    "SE2VR.Client": "1.1.8.1",
+    "SE2VR.Simulation": "1.1.8.1",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.84"
+  },
+  "$Type": "VRage:Keen.VRage.ContentPipeline.Definitions.PartialDefinitionDiff",
+  "$Value": {
+    "BaseDefinition": "a2aab9ea-a70d-4732-8a31-257ea75c7628",
+    "PartialDefinitionKind": "Override",
+    "Manipulator": {
+      "TagSlots": {
+        "$DeltaEncoded": true,
+        "RemovedKeys": [],
+        "ModifiedKeys": [
+          {
+            "$Key": "VRHandsComponent",
+            "$Value": "56a909f6-4aea-491e-8988-c585491f3d1d"
+          },
+          {
+            "$Key": "VRControllerRenderComponent",
+            "$Value": "3e60405b-6457-4bc2-afa2-bec34f10754a"
+          },
+          {
+            "$Key": "VRTrackingInputComponent",
+            "$Value": "83160864-dba3-4360-97ec-deac3b08fa70"
+          }
+        ]
+      },
+      "Components": {
+        "$DeltaEncoded": true,
+        "Keys": [
+          "38a5b72f-9c5f-45e1-b914-004a8ab19ed2",
+          "56a909f6-4aea-491e-8988-c585491f3d1d",
+          "3e60405b-6457-4bc2-afa2-bec34f10754a",
+          "83160864-dba3-4360-97ec-deac3b08fa70"
+        ],
+        "Changed": [
+          {
+            "Kind": "Insert",
+            "Index": 1,
+            "Value": {
+              "Definition": null,
+              "Type": "SE2VR.Client:SE2VR.Client.WorldObjects.Character.VRHandsComponent"
+            }
+          },
+          {
+            "Kind": "Insert",
+            "Index": 2,
+            "Value": {
+              "Definition": "c3e9a7d2-4f18-4b6c-8e05-91a6d2b7f340",
+              "Type": "SE2VR.Client:SE2VR.Client.WorldObjects.Character.VRControllerRenderComponent"
+            }
+          },
+          {
+            "Kind": "Insert",
+            "Index": 3,
+            "Value": {
+              "Definition": null,
+              "Type": "SE2VR.Client:SE2VR.Client.WorldObjects.Character.VRTrackingInputComponent"
+            }
+          }
+        ],
+        "Removed": []
+      }
+    },
+    "DefinitionType": "VRage:Keen.VRage.DCS.Definitions.EntityCompositeDefinition",
+    "PriorityOverride": false
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.84",
+    "SE2VR": "1.1.8.1",
+    "SE2VR.Client": "1.1.8.1",
+    "SE2VR.Simulation": "1.1.8.1",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.84"
+  },
+  "$Type": "VRage:Keen.VRage.ContentPipeline.Metafiles.MetaData",
+  "$Value": {
+    "AssetID": "91deb3be-6c49-4307-a50e-b36e4d2a5c17",
+    "InternalItems": [
+      {
+        "$Type": "VRage:Keen.VRage.ContentPipeline.Project.Structure.FileInfoMetaDataItem",
+        "FileHash": "CmHmZo74wKGUl2ATFA3ckg=="
+      },
+      {
+        "$Type": "VRage:Keen.VRage.ContentPipeline.Project.Features.AssetProcessing.AssetProcessingMetaDataItem",
+        "ProcessorInfo": {
+          "Version": 1,
+          "Identifier": "P_PARTIAL_DEF"
+        },
+        "ContentFiles": {
+          "MainOutput": {
+            "FileHash": "qAMrUiwNbyJP3Jbs3NiarA==",
+            "FileName": "PrefabCharacterServer_VR.def"
+          },
+          "AdditionalOutputs": []
+        },
+        "Problems": [],
+        "DependenciesHashes": [],
+        "AssetHash": "CmHmZo74wKGUl2ATFA3ckg==",
+        "OverrideDetachedState": false,
+        "IgnoredErrors": "None"
+      },
+      {
+        "$Type": "VRage:Keen.VRage.ContentPipeline.Definitions.DefinitionFlagsMetadata",
+        "Flags": "None"
+      }
+    ]
+  }
+}

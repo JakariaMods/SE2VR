@@ -1,15 +1,16 @@
+using Keen.Game2.Client.GameSystems;
 using Keen.Game2.Client.GameSystems.BlockPlacement.BlockPlacer;
 using Keen.Game2.Client.GameSystems.Interaction;
 using Keen.Game2.Client.GameSystems.PlayerControl;
 using Keen.Game2.Client.WorldObjects.Tools;
 using Keen.Game2.Simulation.GameSystems.Interaction;
 using Keen.Game2.Simulation.GameSystems.Toolbars;
-using Keen.Game2.Simulation.WorldObjects.Characters;
 using Keen.Game2.Simulation.WorldObjects.CubeBlocks;
 using Keen.Game2.Simulation.WorldObjects.CubeBlocks.Toolbar;
 using Keen.Game2.Simulation.WorldObjects.CubeGrids;
 using Keen.Game2.Simulation.WorldObjects.Shared;
 using Keen.VRage.Core;
+using Keen.VRage.Core.EngineComponents;
 using Keen.VRage.Core.Game.Components;
 using Keen.VRage.Core.Game.Data;
 using Keen.VRage.Core.Game.GameSystems.GameTimes;
@@ -32,16 +33,18 @@ using Keen.VRage.Physics;
 using Keen.VRage.Physics.Queries;
 using SE2VR.Client.Configurations;
 using SE2VR.Client.Core;
+using SE2VR.Client.GameSystems;
 using SE2VR.Client.Input;
 using Valve.VR;
 using Buffer = Keen.VRage.Library.Memory.Buffer;
 
-namespace SE2VR.Client.GameSystems;
+namespace SE2VR.Client.WorldObjects.Character;
 
 /// <summary>
-/// Session component that replaces the vanilla interaction with a system that works for tracked hands. Only exists in <see cref="ControlMode.Motion"/>, where the vanilla interactor is patched off
+/// Component on the character input handler that replaces the vanilla interaction with a system that works for tracked hands.
+/// Only active when control mode is <see cref="ControlMode.Motion"/>
 /// </summary>
-public partial class VRInteractionSessionComponent : SessionComponent, IInSceneListener
+public partial class VRInteractionComponent : Component, IInSceneListener
 {
     [Before(typeof(OnDataReplication))]
     private class HandInteractionJob : JobGroup;
@@ -56,13 +59,28 @@ public partial class VRInteractionSessionComponent : SessionComponent, IInSceneL
     private readonly IGameTime _gameTime;
 
     [Service]
-    private readonly OpenVRSessionComponent _vrSession;
+    private readonly IOptions _options;
 
     [Service]
     private readonly ClientPlayersSessionComponent _players;
 
+    [Component]
+    private readonly EntityAdapterComponent _adapter;
+
+    [Component]
+    private readonly VRHandsComponent _hands;
+
+    [Service]
+    private readonly OpenVREngineComponent _vr;
+
+    [Service]
+    private readonly OpenVRInputEngineComponent _input;
+
     [Service]
     private readonly HapticsSessionComponent _haptics;
+
+    [Service]
+    private readonly TerminalControllerSessionComponent _terminal;
 
     [Configuration]
     private readonly VRInteractionConfiguration _config;
@@ -94,6 +112,13 @@ public partial class VRInteractionSessionComponent : SessionComponent, IInSceneL
     private VRInteractionMode _leftHeldGesture;
     private VRInteractionMode _rightHeldGesture;
 
+    [Init]
+    protected void Init()
+    {
+        if (_options.GetOrCreatePart<OpenVROptions>().ControlMode == ControlMode.Motion)
+            Data.Set<MotionControlsTag>(default);
+    }
+
     void IInSceneListener.OnBeforeRemovedFromScene()
     {
         ReleaseHand(ref _leftTarget, ref _leftTouching, ref _leftAction);
@@ -101,29 +126,28 @@ public partial class VRInteractionSessionComponent : SessionComponent, IInSceneL
     }
 
     [HandInteractionJob]
+    [MustHave(typeof(MotionControlsTag))]
     private void Tick()
     {
-        var vr = OpenVREngineComponent.Instance;
-        var input = OpenVRInputEngineComponent.Instance;
-        var character = _vrSession.ControlledEntity.Entity is { } controlled && controlled.TryGet<CharacterComponent>() != null ? controlled : null;
-        var left = _vrSession.LeftHandOverride ?? vr.LeftHand;
-        var right = _vrSession.RightHandOverride ?? vr.RightHand;
-        var bindings = character?.GetComposition().TryGetDefinition<InteractorEntityComponent, InteractorEntityComponentDefinition>()?.UseActionBindings;
+        var character = _adapter.ObservedEntity;
+        var left = _hands.LeftHandOverride ?? _vr.LeftHand;
+        var right = _hands.RightHandOverride ?? _vr.RightHand;
+        var bindings = character.GetComposition().TryGetDefinition<InteractorEntityComponent, InteractorEntityComponentDefinition>()?.UseActionBindings;
         var controller = _players.LocalPlayerController;
 
-        if (!vr.Initalized || character == null || bindings == null)
+        if (!_vr.Initalized || bindings == null)
         {
             ReleaseHand(ref _leftTarget, ref _leftTouching, ref _leftAction);
             ReleaseHand(ref _rightTarget, ref _rightTouching, ref _rightAction);
             return;
         }
-        
-        var leftModes = _vrSession.TwoHanded ? VRInteractionMode.Touch : VRInteractionMode.All;
+
+        var leftModes = _hands.TwoHanded ? VRInteractionMode.Touch : VRInteractionMode.All;
         var rightModes = controller.GetTopControllable<ToolControllableComponent>() != null || controller.GetTopControllable<BlockPlacerEntityComponent>() != null ? VRInteractionMode.Touch : VRInteractionMode.All;
 
         var wt = character.Data.GetWorldTransform();
-        UpdateHand(ETrackedControllerRole.LeftHand, character, bindings, left.HasValue ? wt * (left.Value * _tools.LeftControllerGrip) : null, leftModes, input.LeftTrigger, input.LeftGrab, ref _leftTarget, ref _leftTouching, ref _leftLastTouch, ref _leftTrigger, ref _leftGrip, ref _leftAction, ref _leftHeldGesture);
-        UpdateHand(ETrackedControllerRole.RightHand, character, bindings, right.HasValue ? wt * (right.Value * _tools.RightControllerGrip) : null, rightModes, input.RightTrigger, input.RightGrab, ref _rightTarget, ref _rightTouching, ref _rightLastTouch, ref _rightTrigger, ref _rightGrip, ref _rightAction, ref _rightHeldGesture);
+        UpdateHand(ETrackedControllerRole.LeftHand, character, bindings, left.HasValue ? wt * (left.Value * _tools.LeftControllerGrip) : null, leftModes, _input.LeftTrigger, _input.LeftGrab, ref _leftTarget, ref _leftTouching, ref _leftLastTouch, ref _leftTrigger, ref _leftGrip, ref _leftAction, ref _leftHeldGesture);
+        UpdateHand(ETrackedControllerRole.RightHand, character, bindings, right.HasValue ? wt * (right.Value * _tools.RightControllerGrip) : null, rightModes, _input.RightTrigger, _input.RightGrab, ref _rightTarget, ref _rightTouching, ref _rightLastTouch, ref _rightTrigger, ref _rightGrip, ref _rightAction, ref _rightHeldGesture);
     }
 
     private void UpdateHand
@@ -150,7 +174,7 @@ public partial class VRInteractionSessionComponent : SessionComponent, IInSceneL
         wasTrigger = trigger;
         wasGrip = grip;
 
-        if (hovered != null && !Session.IsEntityInScene(hovered.Entity))
+        if (hovered != null && !this.GetSession().IsEntityInScene(hovered.Entity))
         {
             ReleaseHand(ref hovered, ref touching, ref held);
         }
@@ -223,7 +247,7 @@ public partial class VRInteractionSessionComponent : SessionComponent, IInSceneL
 
         foreach (var hit in hits)
         {
-            if (Entity.TryGetFromDataEntity(new DEntityContext(Session.Scene, hit.Body)) is not { } entity)
+            if (Entity.TryGetFromDataEntity(new DEntityContext(Entity.Scene, hit.Body)) is not { } entity)
                 continue;
 
             if (entity.TryGet<CubeGridComponent>() is { } grid)
@@ -383,7 +407,7 @@ public partial class VRInteractionSessionComponent : SessionComponent, IInSceneL
                 return;
 
             case UseToolbarSlotAction toolbarSlot:
-                Session.Get<TerminalControllerSessionComponent>().OpenTerminal(toolbarSlot.Definition.PrimaryScreen, action.Entity, action.Interactor, action.ModelDummy).SkipWait();
+                _terminal.OpenTerminal(toolbarSlot.Definition.PrimaryScreen, action.Entity, action.Interactor, action.ModelDummy).SkipWait();
                 return;
 
             default:
@@ -393,4 +417,6 @@ public partial class VRInteractionSessionComponent : SessionComponent, IInSceneL
                 return;
         }
     }
+
+    private struct MotionControlsTag;
 }

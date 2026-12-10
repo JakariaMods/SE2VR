@@ -1,12 +1,39 @@
 {
   "$Bundles": {
-    "Game2": "4.0.0.3169",
+    "Game2": "4.1.1.84",
+    "SE2VR": "1.1.8.1",
+    "SE2VR.Client": "1.1.8.1",
+    "SE2VR.Simulation": "1.1.8.1",
     "System.Runtime": "1.0.0.0",
-    "VRage": "4.0.0.3169"
+    "VRage": "4.1.1.84"
   },
   "$Type": "VRage:Keen.VRage.ContentPipeline.Metafiles.MetaData",
   "$Value": {
     "AssetID": "0b5cecb6-6a98-4157-8a00-483916ade4c9",
-    "InternalItems": []
+    "InternalItems": [
+      {
+        "$Type": "VRage:Keen.VRage.ContentPipeline.Project.Structure.FileInfoMetaDataItem",
+        "FileHash": "THJygPRDgBWVRbxYgnkG3Q=="
+      },
+      {
+        "$Type": "VRage:Keen.VRage.ContentPipeline.Project.Features.AssetProcessing.AssetProcessingMetaDataItem",
+        "ProcessorInfo": {
+          "Version": 1,
+          "Identifier": "P_PARTIAL_DEF"
+        },
+        "ContentFiles": {
+          "MainOutput": {
+            "FileHash": "nDQt1uFCGBx+BneUDfZmIQ==",
+            "FileName": "Battery_ClientPrefab_VRSlotInsertEffects.def"
+          },
+          "AdditionalOutputs": []
+        },
+        "Problems": [],
+        "DependenciesHashes": [],
+        "AssetHash": "THJygPRDgBWVRbxYgnkG3Q==",
+        "OverrideDetachedState": false,
+        "IgnoredErrors": "None"
+      }
+    ]
   }
 }

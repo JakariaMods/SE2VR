@@ -1,0 +1,12 @@
+{
+  "$Bundles": {
+    "SE2VR.Client": "1.1.8.1",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.84"
+  },
+  "$Type": "SE2VR.Client:SE2VR.Client.WorldObjects.Character.VRControllerRenderDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "c3e9a7d2-4f18-4b6c-8e05-91a6d2b7f340",
+    "AlwaysVisible": true
+  }
+}

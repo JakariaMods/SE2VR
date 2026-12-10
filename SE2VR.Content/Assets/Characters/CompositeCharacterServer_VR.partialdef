@@ -1,0 +1,45 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.84",
+    "SE2VR.Simulation": "1.1.8.1",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.84"
+  },
+  "$Type": "VRage:Keen.VRage.ContentPipeline.Definitions.PartialDefinitionDiff",
+  "$Value": {
+    "BaseDefinition": "4cc16aab-0c8b-4196-9a2d-0d8bc33fe89e",
+    "PartialDefinitionKind": "Override",
+    "Manipulator": {
+      "TagSlots": {
+        "$DeltaEncoded": true,
+        "RemovedKeys": [],
+        "ModifiedKeys": [
+          {
+            "$Key": "PhysicsHandServerComponent",
+            "$Value": "8adac73a-7456-42f4-9277-3a452889f116"
+          }
+        ]
+      },
+      "Components": {
+        "$DeltaEncoded": true,
+        "Keys": [
+          "f07f2fcc-4641-4019-a218-d75397198946",
+          "8adac73a-7456-42f4-9277-3a452889f116"
+        ],
+        "Changed": [
+          {
+            "Kind": "Insert",
+            "Index": 1,
+            "Value": {
+              "Definition": null,
+              "Type": "SE2VR.Simulation:SE2VR.Simulation.WorldObjects.Characters.PhysicsHandServerComponent"
+            }
+          }
+        ],
+        "Removed": []
+      }
+    },
+    "DefinitionType": "VRage:Keen.VRage.DCS.Definitions.EntityCompositeDefinition",
+    "PriorityOverride": false
+  }
+}

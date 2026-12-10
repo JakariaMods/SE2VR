@@ -1,11 +1,11 @@
 using Keen.VRage.Library.Serialization.Migrations;
 
-namespace SE2VR.Simulation.GameSystems
+namespace SE2VR.Simulation.WorldObjects.Characters
 {
-    [NameMigration("1.1.10.1", "SE2VR.Simulation.Configurations.PhysicsHandsConfiguration", "SE2VR.Simulation.GameSystems.PhysicsHandsConfiguration")]
+    [NameMigration("1.1.10.1", "SE2VR.Simulation.Configurations.PhysicsHandsConfiguration", "SE2VR.Simulation.WorldObjects.Characters.PhysicsHandsConfiguration")]
     public partial class PhysicsHandsConfiguration { }
 
-    [NameMigration("1.1.10.1", "SE2VR.Simulation.Configurations.PhysicsHandsConfigurationObjectBuilder", "SE2VR.Simulation.GameSystems.PhysicsHandsConfigurationObjectBuilder")]
+    [NameMigration("1.1.10.1", "SE2VR.Simulation.Configurations.PhysicsHandsConfigurationObjectBuilder", "SE2VR.Simulation.WorldObjects.Characters.PhysicsHandsConfigurationObjectBuilder")]
     public partial class PhysicsHandsConfigurationObjectBuilder { }
 }
 

@@ -8,7 +8,6 @@ using Keen.VRage.Core.EngineComponents;
 using Keen.VRage.Core.Game.Systems;
 using Keen.VRage.Core.Systems;
 using Keen.VRage.DCS.Annotations;
-using Keen.VRage.Library.Diagnostics;
 using Keen.VRage.Library.Mathematics;
 using Keen.VRage.Library.Reflection.DependencyInjections;
 using OpenVRAPI;
@@ -26,8 +25,6 @@ public partial class OpenVREngineComponent : EngineComponent, ISessionConfigurat
 {
     private const string MANIFEST_FILE = ".vrmanifest";
     private const string HARMONY_ID = "com.se2vr.patches.client";
-
-    public static OpenVREngineComponent Instance { get; private set; } = null!;
 
     /// <summary>
     /// Our public client harmony instance
@@ -64,8 +61,6 @@ public partial class OpenVREngineComponent : EngineComponent, ISessionConfigurat
     [Init]
     protected new void Init()
     {
-        Assert.Null(Instance);
-        Instance = this;
         Initalized = false;
 
         Logging.Info($"Initializing {nameof(OpenVR)}");
@@ -130,24 +125,17 @@ public partial class OpenVREngineComponent : EngineComponent, ISessionConfigurat
 
     void ISessionConfigurator.ConfigureSession(SessionBuilder sessionBuilder)
     {
-        if (!Initalized || sessionBuilder.IsServer)
+        if (sessionBuilder.IsServer)
+            return;
+
+        sessionBuilder.ExternalServices.Add(this);
+
+        if (!Initalized)
             return;
 
         sessionBuilder.SessionComponents.WithComponent<OpenVRSessionComponent>();
-        sessionBuilder.SessionComponents.WithComponent<VRArmsSessionComponent>();
-        sessionBuilder.SessionComponents.WithComponent<VRBodyHidingSessionComponent>();
         sessionBuilder.SessionComponents.WithComponent<HapticsSessionComponent>();
-        sessionBuilder.SessionComponents.WithComponent<VRRecoilSessionComponent>();
-        sessionBuilder.SessionComponents.WithComponent<PhysicsHandClientSessionComponent>();
 
-        if (VROptions.ControlMode == ControlMode.Motion)
-            sessionBuilder.SessionComponents.WithComponent<VRInteractionSessionComponent>();
-
-        if (VROptions.ShowControllers)
-            sessionBuilder.SessionComponents.WithComponent<VRControllersSessionComponent>();
-
-        if (VROptions.CrouchHeight > 0)
-            sessionBuilder.SessionComponents.WithComponent<VRCrouchingSessionComponent>();
 
         /*if (VROptions.ShowCrosshair)
             sessionBuilder.SessionComponents.WithComponent<CrosshairSessionComponent>();*/
@@ -167,10 +155,10 @@ public partial class OpenVREngineComponent : EngineComponent, ISessionConfigurat
 
         for (uint device = 0; device < OpenVR.k_unMaxTrackedDeviceCount; device++)
         {
-            var activity = System.GetTrackedDeviceActivityLevel(device);
-            bool lostTracking = activity == EDeviceActivityLevel.k_EDeviceActivityLevel_Unknown | activity == EDeviceActivityLevel.k_EDeviceActivityLevel_Standby | activity == EDeviceActivityLevel.k_EDeviceActivityLevel_Idle;
+            var pose = DevicePoses[device];
+            bool lostTracking = !pose.bPoseIsValid || pose.eTrackingResult != ETrackingResult.Running_OK;
 
-            var matrix = DevicePoses[device].mDeviceToAbsoluteTracking;
+            var matrix = pose.mDeviceToAbsoluteTracking;
 
             var trackedDeviceClass = System.GetTrackedDeviceClass(device);
             if (trackedDeviceClass == ETrackedDeviceClass.Controller && VROptions.ControlMode == ControlMode.Motion)
@@ -178,7 +166,7 @@ public partial class OpenVREngineComponent : EngineComponent, ISessionConfigurat
                 VRControllerState_t state = default;
                 bool hasData = System.GetControllerState(device, ref state, (uint)Marshal.SizeOf<VRControllerState_t>());
                 if (!hasData)
-                    return;
+                    continue;
 
                 switch (System.GetControllerRoleForTrackedDeviceIndex(device))
                 {

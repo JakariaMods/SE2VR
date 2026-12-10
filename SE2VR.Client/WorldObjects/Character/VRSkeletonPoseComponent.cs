@@ -1,36 +1,34 @@
-using Keen.Game2.Simulation.WorldObjects.Characters;
-using Keen.VRage.Animation.Client;
+using Keen.Game2.Client.WorldObjects.Character;
 using Keen.VRage.Animation.Client.Animator;
 using Keen.VRage.Animation.Client.Data;
-using Keen.VRage.Animation.Client.GameObjects;
 using Keen.VRage.Animation.Client.Resources;
 using Keen.VRage.Core;
 using Keen.VRage.Core.Game.Components;
 using Keen.VRage.Core.Game.Systems;
 using Keen.VRage.DCS.Annotations;
+using Keen.VRage.DCS.Components;
 using Keen.VRage.Library.Mathematics;
 using Keen.VRage.Library.Reflection.DependencyInjections;
 using SE2VR.Client.Configurations;
-using SE2VR.Client.Core;
-using SE2VR.Client.Input;
+using SE2VR.Client.GameSystems;
+using SE2VR.Simulation.WorldObjects.Characters;
 using static SE2VR.Client.Configurations.VRArmsConfiguration;
 
-namespace SE2VR.Client.GameSystems;
+namespace SE2VR.Client.WorldObjects.Character;
 
 /// <summary>
-/// Session component that poses the arms, fingers and head of the controlled character
-/// TODO Rewrite and move to component on character input handler component ([Tick] for every session component sucks and will lead to crashes)
+/// Component on the character that animates the character based on the current <see cref="VRTrackingData"/>
 /// </summary>
-public partial class VRArmsSessionComponent : SessionComponent
+public partial class VRSkeletonPoseComponent : GameComponent
 {
     [Configuration]
     private readonly VRArmsConfiguration _config;
 
-    [Service]
-    private readonly OpenVRSessionComponent _vrSession;
+    [Configuration]
+    private readonly VRToolsConfiguration _tools;
 
-    private OpenVREngineComponent _vr;
-    private OpenVRInputEngineComponent _input;
+    [Component(CharacterFirstPersonFixedCameraAnimatorStrategyComponent.THIRD_PERSON_ANIMATOR_TAG)]
+    private readonly IRiggedAnimator _animator;
 
     //third person skeleton
     private Skeleton? _skeleton; 
@@ -46,26 +44,12 @@ public partial class VRArmsSessionComponent : SessionComponent
     private int _rightElbow;
     private (int Bone, Finger Finger, RelativeTransform Reference, Vector3 Axis, float CurlAngle)[] _rightFingerJoints = [];
 
-    [Init]
-    protected new void Init()
-    {
-        base.Init();
-        _vr = OpenVREngineComponent.Instance;
-        _input = OpenVRInputEngineComponent.Instance;
-    }
-
     [DoNotPause]
     [OpenVRSessionComponent.ToolUpdateSystem.ArmsUpdate]
-    private void Tick()
+    private void Tick(in VRTrackingData tracking)
     {
-        if (_vrSession.ControlledEntity.Entity is not { } controlled || controlled.TryGet<CharacterComponent>() is null)
-            return;
-
-        if (controlled.TryGet<CharacterThirdPersonAnimatorStrategyComponent>() is not IRiggedAnimator rig)
-            return;
-
-        var skeleton = rig.Skeleton;
-        var pose = rig.GetPose();
+        var skeleton = _animator.Skeleton;
+        var pose = _animator.GetPose();
 
         if (_skeleton != skeleton)
         {
@@ -75,21 +59,23 @@ public partial class VRArmsSessionComponent : SessionComponent
             ResolveArmBones(skeleton, _config.RightHand, sign: -1, out _rightWrist, out _rightElbowPart1, out _rightElbow, out _rightFingerJoints);
         }
 
-        if ((_vrSession.LeftHandOverride ?? _vr.LeftHand) is { } left)
+        if (tracking.LeftTracked)
         {
-            PoseArm(ref pose, _leftWrist, _leftElbowPart1, _leftElbow, left * _config.LeftHand.WristOffset);
-            PoseFingers(ref pose, _leftFingerJoints, _input.LeftFingers);
+            var controller = tracking.LeftHand * RelativeTransform.Inverse(_tools.LeftControllerGrip);
+            PoseArm(ref pose, _leftWrist, _leftElbowPart1, _leftElbow, controller * _config.LeftHand.WristOffset);
+            PoseFingers(ref pose, _leftFingerJoints, tracking.LeftFingers);
         }
 
-        if ((_vrSession.RightHandOverride ?? _vr.RightHand) is { } right)
+        if (tracking.RightTracked)
         {
-            PoseArm(ref pose, _rightWrist, _rightElbowPart1, _rightElbow, right * _config.RightHand.WristOffset);
-            PoseFingers(ref pose, _rightFingerJoints, _input.RightFingers);
+            var controller = tracking.RightHand * RelativeTransform.Inverse(_tools.RightControllerGrip);
+            PoseArm(ref pose, _rightWrist, _rightElbowPart1, _rightElbow, controller * _config.RightHand.WristOffset);
+            PoseFingers(ref pose, _rightFingerJoints, tracking.RightFingers);
         }
 
-        if (_vr.Head is { } head)
+        if (tracking.HeadTracked)
         {
-            pose.SetAbsolute(_head, head);
+            pose.SetAbsolute(_head, tracking.Head);
         }
 
         static void PoseArm(ref PoseContainer.PoseReference pose, int wrist, int elbowPart1, int elbow, RelativeTransform transform)
@@ -109,13 +95,22 @@ public partial class VRArmsSessionComponent : SessionComponent
         (
             ref PoseContainer.PoseReference pose, 
             (int Bone, Finger Finger, RelativeTransform Reference, Vector3 Axis, float CurlAngle)[] joints, 
-            Dictionary<Finger, float> curls
+            VRFingerCurls curls
         )
         {
+            if (!curls.Tracked)
+                return;
+
             foreach (var joint in joints)
             {
-                if (!curls.TryGetValue(joint.Finger, out float fingerCurl))
-                    continue;
+                float fingerCurl = joint.Finger switch
+                {
+                    Finger.Thumb => curls.Thumb,
+                    Finger.Index => curls.Index,
+                    Finger.Middle => curls.Middle,
+                    Finger.Ring => curls.Ring,
+                    _ => curls.Pinky
+                };
 
                 var curl = Quaternion.CreateFromAxisAngle(joint.Axis, Math.Clamp(fingerCurl, 0, 1) * joint.CurlAngle);
                 pose.SetRelative(joint.Bone, new RelativeTransform(joint.Reference.Position, curl * joint.Reference.Orientation));

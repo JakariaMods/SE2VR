@@ -23,7 +23,7 @@ namespace SE2VR.Client.Core.Render;
 /// <summary>
 /// Manage the rendering of the HMD
 /// </summary>
-public partial class VRRenderEngineComponent : EngineComponent
+public partial class VRRenderEngineComponent : EngineComponent, ISessionConfigurator
 {
     public CameraComponent? Camera;
     public Entity? Body;
@@ -33,6 +33,9 @@ public partial class VRRenderEngineComponent : EngineComponent
 
     [Component]
     private readonly VRUIEngineComponent _ui;
+
+    [Component]
+    private readonly OpenVREngineComponent _vr;
 
     private OpenVROptions _vrOptions;
     private VRTextureBounds_t _imageBounds = new() { uMax = 1, vMax = 1 };
@@ -127,7 +130,7 @@ public partial class VRRenderEngineComponent : EngineComponent
         var body = Body.Data.GetWorldTransform();
         body.Position += Vector3D.Transform(_vrOptions.WorldOffset, body.Orientation);
 
-        var wt = _vrOptions.CameraMode ? body * (OpenVREngineComponent.Instance.Head ?? RelativeTransform.Identity) : body;
+        var wt = _vrOptions.CameraMode ? body * (_vr.Head ?? RelativeTransform.Identity) : body;
         CameraPatch.Transform = wt.IsValid() ? wt : null;
 
         Camera.UpdateRenderSettings();
@@ -308,5 +311,13 @@ public partial class VRRenderEngineComponent : EngineComponent
         var error = OpenVR.Compositor.Submit(eye, ref input, ref _imageBounds, EVRSubmitFlags.Submit_Default);
         if (error != EVRCompositorError.None)
             Logging.Debug($"Submitting {eye} failed: {error}");
+    }
+
+    void ISessionConfigurator.ConfigureSession(SessionBuilder sessionBuilder)
+    {
+        if (sessionBuilder.IsServer)
+            return;
+
+        sessionBuilder.ExternalServices.Add(this);
     }
 }

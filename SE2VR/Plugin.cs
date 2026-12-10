@@ -74,7 +74,7 @@ public class Plugin : IPlugin
             engineBuilder.SceneBuilder.AddJobsFromAssembly(typeof(OpenVREngineComponent).Assembly);
         }
 
-        engineBuilder.EntityBuilder.WithComponent<ConditionalVRServerEngineComponent>();
-        engineBuilder.SceneBuilder.AddJobsFromAssembly(typeof(ConditionalVRServerEngineComponent).Assembly);
+        engineBuilder.EntityBuilder.WithComponent<VREngineSimulationComponent>();
+        engineBuilder.SceneBuilder.AddJobsFromAssembly(typeof(VREngineSimulationComponent).Assembly);
     }
 }

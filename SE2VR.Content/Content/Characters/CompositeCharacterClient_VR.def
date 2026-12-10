@@ -1,0 +1,52 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.84",
+    "SE2VR.Client": "1.1.8.1",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.84"
+  },
+  "$Type": "VRage:Keen.VRage.DCS.Definitions.EntityCompositeDefinitionObjectBuilder",
+  "$Value": {
+    "TagSlots": {
+      "$DeltaEncoded": true,
+      "RemovedKeys": [],
+      "ModifiedKeys": [
+        {
+          "$Key": "VRTrackingReplicationComponent",
+          "$Value": "2417e402-683d-4232-a79a-481ea7427167"
+        },
+        {
+          "$Key": "VRSkeletonPoseComponent",
+          "$Value": "9ef8b09d-ccad-46d9-9a5e-3dfb4738c605"
+        }
+      ]
+    },
+    "Components": {
+      "$DeltaEncoded": true,
+      "Keys": [
+        "6a59c518-499e-4fac-9f4e-15044658c604",
+        "2417e402-683d-4232-a79a-481ea7427167",
+        "9ef8b09d-ccad-46d9-9a5e-3dfb4738c605"
+      ],
+      "Changed": [
+        {
+          "Kind": "Insert",
+          "Index": 1,
+          "Value": {
+            "Definition": null,
+            "Type": "SE2VR.Client:SE2VR.Client.WorldObjects.Character.VRTrackingReplicationComponent"
+          }
+        },
+        {
+          "Kind": "Insert",
+          "Index": 2,
+          "Value": {
+            "Definition": null,
+            "Type": "SE2VR.Client:SE2VR.Client.WorldObjects.Character.VRSkeletonPoseComponent"
+          }
+        }
+      ],
+      "Removed": []
+    }
+  }
+}

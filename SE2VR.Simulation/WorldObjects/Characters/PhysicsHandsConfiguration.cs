@@ -2,7 +2,7 @@ using Keen.VRage.Core.Model;
 using Keen.VRage.Library.Definitions;
 using Keen.VRage.Library.Units;
 
-namespace SE2VR.Simulation.GameSystems;
+namespace SE2VR.Simulation.WorldObjects.Characters;
 
 /// <summary>
 /// Configuration for server-side physics hands that grabs small grids/floating objects/etc

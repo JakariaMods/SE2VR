@@ -1,0 +1,72 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.84",
+    "SE2VR": "1.1.8.1",
+    "SE2VR.Client": "1.1.8.1",
+    "SE2VR.Simulation": "1.1.8.1",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.84"
+  },
+  "$Type": "VRage:Keen.VRage.ContentPipeline.Definitions.PartialDefinitionDiff",
+  "$Value": {
+    "BaseDefinition": "d39f9d3a-37f2-49f2-8b6a-62464070c5cd",
+    "PartialDefinitionKind": "Override",
+    "Manipulator": {
+      "_entity": {
+        "ObjectBuilders": {
+          "$DeltaEncoded": true,
+          "Keys": [
+            "2e9dc12e-f4b7-461d-b99f-c740a760d71d",
+            "e1f4922d-0940-4673-a0e4-f4b2ff6cc447",
+            "e3f18ce2-a052-4ccf-9b47-472da3cd595d",
+            "45ea50aa-57a6-47ed-9586-f0aa32ab6e1a",
+            "3396cd40-7353-4780-9a7e-1e94effbca61",
+            "69e00220-82dc-4a75-8726-21380edea8e0",
+            "2cc53c0f-bbfb-44ea-9ed0-dafd8550e6db",
+            "1433fc06-c3f1-4034-bbe9-5a08e29b0483"
+          ],
+          "Changed": [
+            {
+              "Kind": "Insert",
+              "Index": 1,
+              "Value": null
+            },
+            {
+              "Kind": "Insert",
+              "Index": 2,
+              "Value": null
+            },
+            {
+              "Kind": "Insert",
+              "Index": 3,
+              "Value": null
+            },
+            {
+              "Kind": "Insert",
+              "Index": 4,
+              "Value": null
+            },
+            {
+              "Kind": "Insert",
+              "Index": 5,
+              "Value": null
+            },
+            {
+              "Kind": "Insert",
+              "Index": 6,
+              "Value": null
+            },
+            {
+              "Kind": "Insert",
+              "Index": 7,
+              "Value": null
+            }
+          ],
+          "Removed": []
+        }
+      }
+    },
+    "DefinitionType": "VRage:Keen.VRage.Core.Game.Definitions.PrefabDefinition",
+    "PriorityOverride": false
+  }
+}
