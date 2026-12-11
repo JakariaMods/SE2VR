@@ -43,6 +43,10 @@
           {
             "$Key": "VRTrackingInputComponent",
             "$Value": "1433fc06-c3f1-4034-bbe9-5a08e29b0483"
+          },
+          {
+            "$Key": "VRCameraInputComponent",
+            "$Value": "a7c4e2d9-3b18-4f6a-9e52-6d0b8c1f7a34"
           }
         ]
       },
@@ -56,7 +60,8 @@
           "3396cd40-7353-4780-9a7e-1e94effbca61",
           "69e00220-82dc-4a75-8726-21380edea8e0",
           "2cc53c0f-bbfb-44ea-9ed0-dafd8550e6db",
-          "1433fc06-c3f1-4034-bbe9-5a08e29b0483"
+          "1433fc06-c3f1-4034-bbe9-5a08e29b0483",
+          "a7c4e2d9-3b18-4f6a-9e52-6d0b8c1f7a34"
         ],
         "Changed": [
           {
@@ -113,6 +118,14 @@
             "Value": {
               "Definition": null,
               "Type": "SE2VR.Client:SE2VR.Client.WorldObjects.Character.VRTrackingInputComponent"
+            }
+          },
+          {
+            "Kind": "Insert",
+            "Index": 8,
+            "Value": {
+              "Definition": null,
+              "Type": "SE2VR.Client:SE2VR.Client.WorldObjects.Character.VRCameraInputComponent"
             }
           }
         ],

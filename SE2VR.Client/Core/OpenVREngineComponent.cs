@@ -133,7 +133,6 @@ public partial class OpenVREngineComponent : EngineComponent, ISessionConfigurat
         if (!Initalized)
             return;
 
-        sessionBuilder.SessionComponents.WithComponent<OpenVRSessionComponent>();
         sessionBuilder.SessionComponents.WithComponent<HapticsSessionComponent>();
 
 

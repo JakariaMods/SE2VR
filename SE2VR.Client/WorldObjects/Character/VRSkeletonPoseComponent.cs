@@ -45,7 +45,7 @@ public partial class VRSkeletonPoseComponent : GameComponent
     private (int Bone, Finger Finger, RelativeTransform Reference, Vector3 Axis, float CurlAngle)[] _rightFingerJoints = [];
 
     [DoNotPause]
-    [OpenVRSessionComponent.ToolUpdateSystem.ArmsUpdate]
+    [VRUpdateSystem.ArmsUpdate]
     private void Tick(in VRTrackingData tracking)
     {
         var skeleton = _animator.Skeleton;

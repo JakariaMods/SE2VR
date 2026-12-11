@@ -111,14 +111,14 @@ public partial class VRHandsComponent : Component, IInSceneListener
     }
 
     [DoNotPause]
-    [OpenVRSessionComponent.ToolUpdateSystem.InteractionUpdate]
+    [VRUpdateSystem.InteractionUpdate]
     private void Tick()
     {
         UpdateInteraction(_adapter.ObservedEntity.Data.GetWorldTransform(), _vr.RightHand, _vr.Head);
     }
 
     [DoNotPause]
-    [OpenVRSessionComponent.ToolUpdateSystem.ToolTransformUpdate]
+    [VRUpdateSystem.ToolTransformUpdate]
     private void UpdateToolTransform()
     {
         _heldTool?.Data.Set(_heldToolTransform);

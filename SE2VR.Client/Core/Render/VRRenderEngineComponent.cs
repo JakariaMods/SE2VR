@@ -319,5 +319,6 @@ public partial class VRRenderEngineComponent : EngineComponent, ISessionConfigur
             return;
 
         sessionBuilder.ExternalServices.Add(this);
+        sessionBuilder.SessionComponents.WithComponent<VRCameraSessionComponent>();
     }
 }

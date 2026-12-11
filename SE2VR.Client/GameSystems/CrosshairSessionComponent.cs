@@ -33,9 +33,6 @@ public partial class CrosshairSessionComponent : SessionComponent, IInSceneListe
     [Service]
     private readonly IPhysics _physics;
 
-    [Component]
-    private readonly OpenVRSessionComponent _openvr;
-
     private RootEntity _entity;
     private ModelEntity _model;
 

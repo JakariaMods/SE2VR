@@ -49,7 +49,7 @@ public partial class VRControllerRenderDefinition : Definition
 public partial class VRControllerRenderComponent : Component, IInSceneListener
 {
     [During(typeof(RigUpdateSystem.InverseKinematicsPostRagdollWindow))]
-    [After(typeof(OpenVRSessionComponent.ToolUpdateSystem.TrackingDataUpdate))]
+    [After(typeof(VRUpdateSystem.TrackingDataUpdate))]
     private class ControllersUpdateJob : JobGroup;
 
     [Definition]

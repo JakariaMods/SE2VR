@@ -73,7 +73,7 @@ public partial class VRRecoilComponent : Component, IInSceneListener
         _haptics.Vibrate(ETrackedControllerRole.RightHand, amplitude);
     }
 
-    [OpenVRSessionComponent.ToolUpdateSystem.RecoilUpdate]
+    [VRUpdateSystem.RecoilUpdate]
     private void Update()
     {
         float deltaSeconds = (float)_gameTime.DeltaTime.TotalSeconds;
@@ -89,7 +89,7 @@ public partial class VRRecoilComponent : Component, IInSceneListener
         _currentRecoil *= MathF.Exp(-_config.RecoveryRate * deltaSeconds);
     }
 
-    [OpenVRSessionComponent.ToolUpdateSystem.RecoilUpdate]
+    [VRUpdateSystem.RecoilUpdate]
     private void UpdateGun()
     {
         //Component on gun input handler would be better TODO #31

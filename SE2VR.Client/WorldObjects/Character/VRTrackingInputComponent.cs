@@ -8,7 +8,7 @@ using SE2VR.Client.Configurations;
 using SE2VR.Client.Core;
 using SE2VR.Client.Input;
 using SE2VR.Simulation.WorldObjects.Characters;
-using static SE2VR.Client.GameSystems.OpenVRSessionComponent;
+using SE2VR.Client.GameSystems;
 
 namespace SE2VR.Client.WorldObjects.Character;
 
@@ -38,7 +38,7 @@ public partial class VRTrackingInputComponent : Component, IInSceneListener
         _adapter.ObservedEntity.Data.TryRemove<VRTrackingData>(); //Clear on unpossess. TODO Server should be doing this too
     }
 
-    [ToolUpdateSystem.TrackingDataUpdate]
+    [VRUpdateSystem.TrackingDataUpdate]
     private void WriteTrackingData()
     {
         var left = _hands.LeftHandOverride ?? _vr.LeftHand;
