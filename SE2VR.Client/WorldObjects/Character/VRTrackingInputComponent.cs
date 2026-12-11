@@ -6,9 +6,9 @@ using Keen.VRage.DCS.Components;
 using Keen.VRage.Library.Reflection.DependencyInjections;
 using SE2VR.Client.Configurations;
 using SE2VR.Client.Core;
+using SE2VR.Client.GameSystems;
 using SE2VR.Client.Input;
 using SE2VR.Simulation.WorldObjects.Characters;
-using SE2VR.Client.GameSystems;
 
 namespace SE2VR.Client.WorldObjects.Character;
 

@@ -54,6 +54,7 @@ public partial class VRRenderEngineComponent : EngineComponent, ISessionConfigur
     private readonly Dictionary<EVREye, MyTexture> _eyeTextures = new();
     private readonly Dictionary<EVREye, MyRenderView> _eyeViews = new();
     private bool _eyeTexturesReady;
+    private bool _compositorRendering = true;
 
     [Init]
     protected new void Init()
@@ -278,18 +279,22 @@ public partial class VRRenderEngineComponent : EngineComponent, ISessionConfigur
         if (OpenVR.Compositor == null)
             return;
 
-        if (!_eyeTexturesReady)
+        bool sceneDrawn = _eyeTexturesReady;
+        _eyeTexturesReady = false;
+
+        if (sceneDrawn != _compositorRendering)
         {
-            CopyEyeToTexture(EVREye.Eye_Left, MyCoreSystems.FinalLDRTexture);
-            MyCoreSystems.FlushQueues();
+            OpenVR.Compositor.SuspendRendering(!sceneDrawn);
+            _compositorRendering = sceneDrawn;
         }
+
+        if (!sceneDrawn)
+            return;
 
         var queue = MyCoreSystems.DeviceContext.GetDirectQueue().GetQueue();
         SubmitToCompositor(EVREye.Eye_Left, _eyeTextures[EVREye.Eye_Left].D3DResource, queue);
-        bool stereo = _eyeTexturesReady && !_vrOptions.CameraMode;
-        SubmitToCompositor(EVREye.Eye_Right, _eyeTextures[stereo ? EVREye.Eye_Right : EVREye.Eye_Left].D3DResource, queue);
+        SubmitToCompositor(EVREye.Eye_Right, _eyeTextures[_vrOptions.CameraMode ? EVREye.Eye_Left : EVREye.Eye_Right].D3DResource, queue);
 
-        _eyeTexturesReady = false;
         OpenVR.Compositor.PostPresentHandoff();
     }
 
