@@ -5,6 +5,7 @@ using Keen.Game2.Simulation.Replication;
 using Keen.Game2.Simulation.WorldObjects.Characters;
 using Keen.Game2.Simulation.WorldObjects.CubeBlocks;
 using Keen.Game2.Simulation.WorldObjects.FloatingObjects;
+using Keen.Game2.Simulation.WorldObjects.Shared;
 using Keen.Game2.Simulation.WorldObjects.Shared.Movement;
 using Keen.VRage.Core;
 using Keen.VRage.Core.Game.Components;
@@ -35,6 +36,9 @@ public partial class PhysicsHandServerComponent : GameComponent
     [After(typeof(ThrustComponent.OnComputeThrust))]
     [Before(typeof(Physics))]
     private class PhysicsHandsJob : JobGroup;
+
+    [Component]
+    private readonly SeatableComponent _seatable;
 
     [Service]
     private readonly IPhysics _physics;
@@ -100,7 +104,7 @@ public partial class PhysicsHandServerComponent : GameComponent
     private void UpdateHand(in VRTrackingData hands, ref (Entity Entity, RelativeTransform Offset)? held, (Entity Entity, RelativeTransform Offset)? otherHeld, RelativeTransform handTransform, bool grab, bool wasGrabbing, float mass)
     {
         WorldTransform wt = Entity.Data.GetWorldTransform() * handTransform;
-        if (held is { } current && (!grab || !Session.IsEntityInScene(current.Entity) || Vector3D.Distance(current.Entity.Data.GetWorldTransform().Position, (wt * current.Offset).Position) > _config.MaxGrabDistance))
+        if (held is { } current && (!grab || current.Entity == _seatable.CurrentSeat?.Parent || !Session.IsEntityInScene(current.Entity) || Vector3D.Distance(current.Entity.Data.GetWorldTransform().Position, (wt * current.Offset).Position) > _config.MaxGrabDistance))
         {
             held = null;
 
@@ -172,7 +176,7 @@ public partial class PhysicsHandServerComponent : GameComponent
             if (Entity.TryGetFromDataEntity(new DEntityContext(Session.Scene, hit.Body)) is not { } entity)
                 continue;
 
-            if (entity.TryGet<CharacterComponent>() != null || !entity.Data.Has<DynamicTag>() || !entity.Data.Has<RigidBodyMassProperties>())
+            if (entity == _seatable.CurrentSeat?.Parent || entity.TryGet<CharacterComponent>() != null || !entity.Data.Has<DynamicTag>() || !entity.Data.Has<RigidBodyMassProperties>())
                 continue;
 
             closest = entity;
