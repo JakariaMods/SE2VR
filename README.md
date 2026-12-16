@@ -43,10 +43,6 @@ https://www.youtube.com/watch?v=B1hnT4PmXbg
 
 * Oculus Touch
 
-# How to play
-
-* This is a Standing or Sitting VR experience, make sure you are positioned at the center of the play-space (facing the same orientation as your character's feet). You can use SteamVR to reset the standing/seated position if it is in a different spot.
-
 # Settings/Options
 
 VR Options can be configured offline at:
