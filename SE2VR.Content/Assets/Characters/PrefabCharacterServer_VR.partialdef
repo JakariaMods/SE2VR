@@ -15,7 +15,8 @@
           "Keys": [
             "f07f2fcc-4641-4019-a218-d75397198946",
             "8adac73a-7456-42f4-9277-3a452889f116",
-            "546566c3-4db9-44f0-986e-7de255360bc9"
+            "546566c3-4db9-44f0-986e-7de255360bc9",
+            "f51b54ba-cfef-4c7b-8661-b13b1678f1f2"
           ],
           "Changed": [
             {
@@ -26,6 +27,11 @@
             {
               "Kind": "Insert",
               "Index": 2,
+              "Value": null
+            },
+            {
+              "Kind": "Insert",
+              "Index": 3,
               "Value": null
             }
           ],

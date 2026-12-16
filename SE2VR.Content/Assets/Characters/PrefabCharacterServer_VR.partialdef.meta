@@ -13,7 +13,7 @@
     "InternalItems": [
       {
         "$Type": "VRage:Keen.VRage.ContentPipeline.Project.Structure.FileInfoMetaDataItem",
-        "FileHash": "YyCvSd8zmZmIMgzIuMnkdA=="
+        "FileHash": "FpI2PQavkInji5i+Sic9wg=="
       },
       {
         "$Type": "VRage:Keen.VRage.ContentPipeline.Project.Features.AssetProcessing.AssetProcessingMetaDataItem",
@@ -23,14 +23,14 @@
         },
         "ContentFiles": {
           "MainOutput": {
-            "FileHash": "5WDWR22SeRD70zgzEdQ1ZA==",
+            "FileHash": "SwMs9ujGhm3+MiBaIhJJ+A==",
             "FileName": "PrefabCharacterServer_VR.def"
           },
           "AdditionalOutputs": []
         },
         "Problems": [],
         "DependenciesHashes": [],
-        "AssetHash": "YyCvSd8zmZmIMgzIuMnkdA==",
+        "AssetHash": "FpI2PQavkInji5i+Sic9wg==",
         "OverrideDetachedState": false,
         "IgnoredErrors": "None"
       },

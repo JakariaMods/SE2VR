@@ -1,0 +1,18 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "SE2VR.Simulation": "1.1.8.1",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "SE2VR.Simulation:SE2VR.Simulation.WorldObjects.Characters.VRCharacterConfigurationObjectBuilder",
+  "$Value": {
+    "Guid": "12f84cd6-2180-422e-9fa2-b63c14bc8383",
+    "Physics": "5e05e4ee-0530-463d-8664-8c60fa679654",
+    "BodyOffset": {
+      "X": 0,
+      "Y": 0,
+      "Z": 0.25
+    }
+  }
+}

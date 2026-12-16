@@ -13,7 +13,7 @@
     "InternalItems": [
       {
         "$Type": "VRage:Keen.VRage.ContentPipeline.Project.Structure.FileInfoMetaDataItem",
-        "FileHash": "/V0WF65hL4v6hBwEGSQF0w=="
+        "FileHash": "gRKSmADn/W4NJP/ZP9CNqA=="
       },
       {
         "$Type": "VRage:Keen.VRage.ContentPipeline.Project.Features.AssetProcessing.AssetProcessingMetaDataItem",
@@ -23,14 +23,14 @@
         },
         "ContentFiles": {
           "MainOutput": {
-            "FileHash": "qGEW+ojYH7cKD9R5RdhWMg==",
+            "FileHash": "LIDJST3FDUsPOykelGnsEQ==",
             "FileName": "CompositeCharacterServer_VR.def"
           },
           "AdditionalOutputs": []
         },
         "Problems": [],
         "DependenciesHashes": [],
-        "AssetHash": "/V0WF65hL4v6hBwEGSQF0w==",
+        "AssetHash": "gRKSmADn/W4NJP/ZP9CNqA==",
         "OverrideDetachedState": false,
         "IgnoredErrors": "None"
       }

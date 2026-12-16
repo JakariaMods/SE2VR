@@ -1,0 +1,17 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "SE2VR": "1.1.8.1",
+    "SE2VR.Client": "1.1.8.1",
+    "SE2VR.Simulation": "1.1.8.1",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Characters.CharacterPhysicsEntityComponentDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "5e05e4ee-0530-463d-8664-8c60fa679654",
+    "Radius": 0.3,
+    "BaseRadius": 0.05,
+    "TopRadius": 0.25
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "SE2VR": "1.1.8.1",
+    "SE2VR.Client": "1.1.8.1",
+    "SE2VR.Simulation": "1.1.8.1",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "VRage:Keen.VRage.ContentPipeline.Definitions.PartialDefinitionDiff",
+  "$Value": {
+    "BaseDefinition": "80400e4a-57d6-4478-9b46-8a6fe652f5c9",
+    "PartialDefinitionKind": "Copy",
+    "Manipulator": {
+      "Guid": "5e05e4ee-0530-463d-8664-8c60fa679654",
+      "Radius": 0.3,
+      "BaseRadius": 0.05,
+      "TopRadius": 0.25
+    },
+    "DefinitionType": "Game2:Keen.Game2.Simulation.WorldObjects.Characters.CharacterPhysicsEntityComponentDefinition",
+    "PriorityOverride": false
+  }
+}

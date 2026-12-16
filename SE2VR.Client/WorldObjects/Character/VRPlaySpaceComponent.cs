@@ -31,6 +31,9 @@ public partial class VRPlaySpaceComponent : Component, IInSceneListener
     [Service]
     private readonly IOptions _options;
 
+    [Configuration]
+    private readonly VRCharacterConfiguration _character;
+
     private OpenVROptions _vrOptions;
 
     /// <summary>
@@ -78,7 +81,8 @@ public partial class VRPlaySpaceComponent : Component, IInSceneListener
         else if (!seated && _vrOptions.BodySync && _vr.Head is { } head)
         {
             var facing = Vector3.Cross(Vector3.Up, head.Orientation.GetRight());
-            Body = new RelativeTransform(new Vector3(head.Position.X, 0, head.Position.Z), Quaternion.CreateFromAxisAngle(Vector3.Up, MathF.Atan2(-facing.X, -facing.Z)));
+            var yaw = Quaternion.CreateFromAxisAngle(Vector3.Up, MathF.Atan2(-facing.X, -facing.Z));
+            Body = new RelativeTransform(new Vector3(head.Position.X, 0, head.Position.Z) + Vector3.Transform(_character.BodyOffset, yaw), yaw);
         }
 
         var playSpace = new RelativeTransform(_vrOptions.WorldOffset) * RelativeTransform.Inverse(body.Data.TryGet(out VRBodySyncData applied) ? applied.Body : Body);
