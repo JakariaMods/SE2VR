@@ -32,7 +32,7 @@ public readonly struct AnalogInput : IInputType
     public (object Value, bool Changed, bool Active) GetValue(ulong input)
     {
         InputAnalogActionData_t analog = default;
-        var error = OpenVR.Input.GetAnalogActionData(input, ref analog, (uint)Marshal.SizeOf<InputDigitalActionData_t>(), OpenVR.k_ulInvalidInputValueHandle);
+        var error = OpenVR.Input.GetAnalogActionData(input, ref analog, (uint)Marshal.SizeOf<InputAnalogActionData_t>(), OpenVR.k_ulInvalidInputValueHandle);
         if (error != EVRInputError.None)
             throw new Exception(error.ToString());
 
