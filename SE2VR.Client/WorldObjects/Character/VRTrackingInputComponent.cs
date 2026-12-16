@@ -27,8 +27,8 @@ public partial class VRTrackingInputComponent : Component, IInSceneListener
     [Component]
     private readonly VRHandsComponent _hands;
 
-    [Service]
-    private readonly OpenVREngineComponent _vr;
+    [Component]
+    private readonly VRPlaySpaceComponent _playSpace;
 
     [Service]
     private readonly OpenVRInputEngineComponent _input;
@@ -41,13 +41,14 @@ public partial class VRTrackingInputComponent : Component, IInSceneListener
     [VRUpdateSystem.TrackingDataUpdate]
     private void WriteTrackingData()
     {
-        var left = _hands.LeftHandOverride ?? _vr.LeftHand;
-        var right = _hands.RightHandOverride ?? _vr.RightHand;
+        var left = _hands.LeftHandOverride ?? _playSpace.LeftHand;
+        var right = _hands.RightHandOverride ?? _playSpace.RightHand;
 
         _adapter.ObservedEntity.Data.Set(new VRTrackingData
         {
-            Head = _vr.Head ?? RelativeTransform.Identity,
-            HeadTracked = _vr.Head.HasValue,
+            Head = _playSpace.Head ?? RelativeTransform.Identity,
+            Body = _playSpace.Body,
+            HeadTracked = _playSpace.Head.HasValue,
 
             LeftHand = left.HasValue ? left.Value * _tools.LeftControllerGrip : RelativeTransform.Identity,
             LeftTracked = left.HasValue,

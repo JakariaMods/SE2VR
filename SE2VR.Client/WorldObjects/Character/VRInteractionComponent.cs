@@ -47,6 +47,7 @@ namespace SE2VR.Client.WorldObjects.Character;
 public partial class VRInteractionComponent : Component, IInSceneListener
 {
     [Before(typeof(OnDataReplication))]
+    [After(typeof(VRUpdateSystem.PlaySpaceUpdate))]
     private class HandInteractionJob : JobGroup;
 
     [Service]
@@ -72,6 +73,9 @@ public partial class VRInteractionComponent : Component, IInSceneListener
 
     [Service]
     private readonly OpenVREngineComponent _vr;
+
+    [Component]
+    private readonly VRPlaySpaceComponent _playSpace;
 
     [Service]
     private readonly OpenVRInputEngineComponent _input;
@@ -130,8 +134,8 @@ public partial class VRInteractionComponent : Component, IInSceneListener
     private void Tick()
     {
         var character = _adapter.ObservedEntity;
-        var left = _hands.LeftHandOverride ?? _vr.LeftHand;
-        var right = _hands.RightHandOverride ?? _vr.RightHand;
+        var left = _hands.LeftHandOverride ?? _playSpace.LeftHand;
+        var right = _hands.RightHandOverride ?? _playSpace.RightHand;
         var bindings = character.GetComposition().TryGetDefinition<InteractorEntityComponent, InteractorEntityComponentDefinition>()?.UseActionBindings;
         var controller = _players.LocalPlayerController;
 

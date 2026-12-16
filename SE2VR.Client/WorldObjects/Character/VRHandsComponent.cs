@@ -75,8 +75,8 @@ public partial class VRHandsComponent : Component, IInSceneListener
 
     private bool _leftGrabHeld;
 
-    [Service]
-    private readonly OpenVREngineComponent _vr;
+    [Component]
+    private readonly VRPlaySpaceComponent _playSpace;
 
     [Service]
     private readonly OpenVRInputEngineComponent _input;
@@ -114,7 +114,7 @@ public partial class VRHandsComponent : Component, IInSceneListener
     [VRUpdateSystem.InteractionUpdate]
     private void Tick()
     {
-        UpdateInteraction(_adapter.ObservedEntity.Data.GetWorldTransform(), _vr.RightHand, _vr.Head);
+        UpdateInteraction(_adapter.ObservedEntity.Data.GetWorldTransform(), _playSpace.RightHand, _playSpace.Head);
     }
 
     [DoNotPause]
@@ -161,7 +161,7 @@ public partial class VRHandsComponent : Component, IInSceneListener
                     RelativeTransform leftGrip = _tools.LeftControllerGrip;
                     (RelativeTransform Transform, bool Fixed, RelativeTransform Controller)? leftSupport = null;
 
-                    if (leftGrab && _vr.LeftHand is { } left && (model.TryGetDummy(_tools.SecondaryGripDummy) ?? model.TryGetDummy(_tools.FixedSecondaryGripDummy)) is { } support)
+                    if (leftGrab && _playSpace.LeftHand is { } left && (model.TryGetDummy(_tools.SecondaryGripDummy) ?? model.TryGetDummy(_tools.FixedSecondaryGripDummy)) is { } support)
                     {
                         var supportPosition = (toolRt * support.Transform).Position;
                         var leftGripPosition = (left * leftGrip).Position;

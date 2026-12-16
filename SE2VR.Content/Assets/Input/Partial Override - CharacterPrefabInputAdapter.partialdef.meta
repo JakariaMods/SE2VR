@@ -1,11 +1,11 @@
 {
   "$Bundles": {
-    "Game2": "4.1.1.84",
+    "Game2": "4.1.1.97",
     "SE2VR": "1.1.8.1",
     "SE2VR.Client": "1.1.8.1",
     "SE2VR.Simulation": "1.1.8.1",
     "System.Runtime": "1.0.0.0",
-    "VRage": "4.1.1.84"
+    "VRage": "4.1.1.97"
   },
   "$Type": "VRage:Keen.VRage.ContentPipeline.Metafiles.MetaData",
   "$Value": {
@@ -13,7 +13,7 @@
     "InternalItems": [
       {
         "$Type": "VRage:Keen.VRage.ContentPipeline.Project.Structure.FileInfoMetaDataItem",
-        "FileHash": "k/XVL7RNrJyPTSMGSZfGjQ=="
+        "FileHash": "J1I6mosOlKAqDc6SAA83JQ=="
       },
       {
         "$Type": "VRage:Keen.VRage.ContentPipeline.Project.Features.AssetProcessing.AssetProcessingMetaDataItem",
@@ -23,14 +23,14 @@
         },
         "ContentFiles": {
           "MainOutput": {
-            "FileHash": "kKRG1EfUwiVk4t0JCJGLeA==",
+            "FileHash": "YqtcnqNxNhOo4Z3v6BjaJw==",
             "FileName": "Partial Override - CharacterPrefabInputAdapter.def"
           },
           "AdditionalOutputs": []
         },
         "Problems": [],
         "DependenciesHashes": [],
-        "AssetHash": "k/XVL7RNrJyPTSMGSZfGjQ==",
+        "AssetHash": "J1I6mosOlKAqDc6SAA83JQ==",
         "OverrideDetachedState": false,
         "IgnoredErrors": "None"
       },

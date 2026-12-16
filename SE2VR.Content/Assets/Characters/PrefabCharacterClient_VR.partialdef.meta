@@ -1,11 +1,11 @@
 {
   "$Bundles": {
-    "Game2": "4.1.1.84",
+    "Game2": "4.1.1.97",
     "SE2VR": "1.1.8.1",
     "SE2VR.Client": "1.1.8.1",
     "SE2VR.Simulation": "1.1.8.1",
     "System.Runtime": "1.0.0.0",
-    "VRage": "4.1.1.84"
+    "VRage": "4.1.1.97"
   },
   "$Type": "VRage:Keen.VRage.ContentPipeline.Metafiles.MetaData",
   "$Value": {
@@ -13,7 +13,7 @@
     "InternalItems": [
       {
         "$Type": "VRage:Keen.VRage.ContentPipeline.Project.Structure.FileInfoMetaDataItem",
-        "FileHash": "jZpRhAbdjpxZPi2zt0estA=="
+        "FileHash": "dgGSEXXrxUmr2GlrrWzvLQ=="
       },
       {
         "$Type": "VRage:Keen.VRage.ContentPipeline.Project.Features.AssetProcessing.AssetProcessingMetaDataItem",
@@ -23,14 +23,14 @@
         },
         "ContentFiles": {
           "MainOutput": {
-            "FileHash": "NRrrHU1QQGldm8bh+ZA1Xg==",
+            "FileHash": "ws9K+Gr/hrJJrp21BEaWiQ==",
             "FileName": "PrefabCharacterClient_VR.def"
           },
           "AdditionalOutputs": []
         },
         "Problems": [],
         "DependenciesHashes": [],
-        "AssetHash": "jZpRhAbdjpxZPi2zt0estA==",
+        "AssetHash": "dgGSEXXrxUmr2GlrrWzvLQ==",
         "OverrideDetachedState": false,
         "IgnoredErrors": "None"
       },

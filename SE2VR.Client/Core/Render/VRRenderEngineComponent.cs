@@ -28,6 +28,11 @@ public partial class VRRenderEngineComponent : EngineComponent, ISessionConfigur
     public CameraComponent? Camera;
     public Entity? Body;
 
+    /// <summary>
+    /// Offset transform of the camera relative to <see cref="Body"/>
+    /// </summary>
+    public RelativeTransform CameraOffset = RelativeTransform.Identity;
+
     [Service]
     private readonly IOptions _options;
 
@@ -128,10 +133,7 @@ public partial class VRRenderEngineComponent : EngineComponent, ISessionConfigur
         if (Camera == null || Body == null)
             return;
 
-        var body = Body.Data.GetWorldTransform();
-        body.Position += Vector3D.Transform(_vrOptions.WorldOffset, body.Orientation);
-
-        var wt = _vrOptions.CameraMode ? body * (_vr.Head ?? RelativeTransform.Identity) : body;
+        var wt = Body.Data.GetWorldTransform() * CameraOffset;
         CameraPatch.Transform = wt.IsValid() ? wt : null;
 
         Camera.UpdateRenderSettings();

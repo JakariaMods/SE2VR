@@ -75,6 +75,12 @@ public partial class OpenVROptions : ObservableObject, IOptionsPart
     [Notify]
     private ControlMode _controlMode = ControlMode.Motion;
 
+    /// <summary>
+    /// When true, the character body follows the HMD
+    /// </summary>
+    [Notify]
+    private bool _bodySync = true;
+
     [NoSerialize]
     public Vector3 WorldOffset;
 

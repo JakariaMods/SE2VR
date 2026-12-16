@@ -12,7 +12,18 @@ namespace SE2VR.Simulation.WorldObjects.Characters;
 [ReplicateWithBundle]
 public partial struct VRTrackingData
 {
+    /// <summary>
+    /// Pose of the head relative to the body (vertical position and pitch). 
+    /// When body-hmd sync is disabled, the head is relative to the play space instead
+    /// </summary>
     public RelativeTransform Head;
+
+    /// <summary>
+    /// Pose of the body relative to the play space (horizontal position and yaw). 
+    /// Only used when body-hmd sync is enabled
+    /// </summary>
+    public RelativeTransform Body;
+
     public bool HeadTracked;
 
     public RelativeTransform LeftHand;

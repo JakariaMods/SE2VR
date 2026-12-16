@@ -53,7 +53,6 @@ public partial class OpenVREngineComponent : EngineComponent, ISessionConfigurat
     /// </summary>
     public readonly TrackedDevicePose_t[] DevicePoses = new TrackedDevicePose_t[OpenVR.k_unMaxTrackedDeviceCount];
 
-    /// Gameplay
     public RelativeTransform? Head;
     public RelativeTransform? LeftHand;
     public RelativeTransform? RightHand;
@@ -170,29 +169,11 @@ public partial class OpenVREngineComponent : EngineComponent, ISessionConfigurat
                 switch (System.GetControllerRoleForTrackedDeviceIndex(device))
                 {
                     case ETrackedControllerRole.LeftHand:
-                        if (lostTracking)
-                            LeftHand = null;
-                        else
-                            LeftHand = VROptions.Rescale(new RelativeTransform(Quaternion.CreateFromYawPitchRoll(VROptions.PlaySpaceRotation, 0, 0)) * VRUtils.ToTransform(matrix));
-
-                        if (LeftHand.HasValue && LeftHand.Value.IsValid())
-                            LeftHand = LeftHand.Value with { Position = LeftHand.Value.Position + VROptions.WorldOffset };
-                        else
-                            LeftHand = null;
-
+                        LeftHand = lostTracking ? null : GetPlaySpacePose(matrix);
                         break;
 
                     case ETrackedControllerRole.RightHand:
-                        if (lostTracking)
-                            RightHand = null;
-                        else
-                            RightHand = VROptions.Rescale(new RelativeTransform(Quaternion.CreateFromYawPitchRoll(VROptions.PlaySpaceRotation, 0, 0)) * VRUtils.ToTransform(matrix));
-
-                        if (RightHand.HasValue && RightHand.Value.IsValid())
-                            RightHand = RightHand.Value with { Position = RightHand.Value.Position + VROptions.WorldOffset };
-                        else
-                            RightHand = null;
-
+                        RightHand = lostTracking ? null : GetPlaySpacePose(matrix);
                         break;
 
                     default:
@@ -201,14 +182,14 @@ public partial class OpenVREngineComponent : EngineComponent, ISessionConfigurat
             }
             else if (trackedDeviceClass == ETrackedDeviceClass.HMD)
             {
-                if (lostTracking)
-                    Head = null;
-                else
-                    Head = VROptions.Rescale(new RelativeTransform(Quaternion.CreateFromYawPitchRoll(VROptions.PlaySpaceRotation, 0, 0)) * VRUtils.ToTransform(matrix));
-
-                if (Head.HasValue)
-                    Head = Head.Value with { Position = Head.Value.Position + VROptions.WorldOffset };
+                Head = lostTracking ? null : GetPlaySpacePose(matrix);
             }
         }
+    }
+
+    private RelativeTransform? GetPlaySpacePose(HmdMatrix34_t matrix)
+    {
+        var pose = VROptions.Rescale(new RelativeTransform(Quaternion.CreateFromYawPitchRoll(VROptions.PlaySpaceRotation, 0, 0)) * VRUtils.ToTransform(matrix));
+        return pose.IsValid() ? pose : null;
     }
 }

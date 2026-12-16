@@ -13,15 +13,24 @@ namespace SE2VR.Client.GameSystems;
 public partial class VRUpdateSystem : JobSystem
 {
     /// <summary>
+    /// Update HMD-Body sync
+    /// </summary>
+    [During(typeof(RigUpdateSystem.InverseKinematicsPostRagdollWindow))]
+    
+    public class PlaySpaceUpdate : JobGroup;
+
+    /// <summary>
     /// Tick/reset recoil
     /// </summary>
     [During(typeof(RigUpdateSystem.InverseKinematicsPostRagdollWindow))]
+    [After(typeof(PlaySpaceUpdate))]
     public class RecoilUpdate : JobGroup;
 
     /// <summary>
     /// Update positions of tools/hands/interaction origins
     /// </summary>
     [During(typeof(RigUpdateSystem.InverseKinematicsPostRagdollWindow))]
+    [After(typeof(PlaySpaceUpdate))]
     public class InteractionUpdate : JobGroup;
 
     /// <summary>
