@@ -1,9 +1,9 @@
 {
   "$Bundles": {
     "Game2": "4.1.1.97",
-    "SE2VR": "1.1.8.1",
-    "SE2VR.Client": "1.1.8.1",
-    "SE2VR.Simulation": "1.1.8.1",
+    "SE2VR": "1.1.10.1",
+    "SE2VR.Client": "1.1.10.1",
+    "SE2VR.Simulation": "1.1.10.1",
     "System.Runtime": "1.0.0.0",
     "VRage": "4.1.1.97"
   },
@@ -13,7 +13,7 @@
     "InternalItems": [
       {
         "$Type": "VRage:Keen.VRage.ContentPipeline.Project.Structure.FileInfoMetaDataItem",
-        "FileHash": "LcWTbgA7vBiO2yCSBLdrqw=="
+        "FileHash": "OkgO/MKQ4iuvVsLnqTuGLw=="
       },
       {
         "$Type": "VRage:Keen.VRage.ContentPipeline.Project.Features.AssetProcessing.AssetProcessingMetaDataItem",
@@ -23,14 +23,14 @@
         },
         "ContentFiles": {
           "MainOutput": {
-            "FileHash": "yELondyuqtr8vASEnt3ZMw==",
+            "FileHash": "dMsSuhiCJMZKzLdFmxw/NA==",
             "FileName": "VRCharacterConfiguration.def"
           },
           "AdditionalOutputs": []
         },
         "Problems": [],
         "DependenciesHashes": [],
-        "AssetHash": "LcWTbgA7vBiO2yCSBLdrqw==",
+        "AssetHash": "OkgO/MKQ4iuvVsLnqTuGLw==",
         "OverrideDetachedState": false,
         "IgnoredErrors": "None"
       }

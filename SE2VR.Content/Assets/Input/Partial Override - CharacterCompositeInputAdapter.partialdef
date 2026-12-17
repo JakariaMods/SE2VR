@@ -89,7 +89,7 @@
             "Kind": "Insert",
             "Index": 3,
             "Value": {
-              "Definition": null,
+              "Definition": "e1108e74-b44c-494a-a2b7-8b3a7fb37ecf",
               "Type": "SE2VR.Client:SE2VR.Client.WorldObjects.Character.VRBodyHidingComponent"
             }
           },

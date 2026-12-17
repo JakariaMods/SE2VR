@@ -1,9 +1,9 @@
 {
   "$Bundles": {
     "Game2": "4.1.1.97",
-    "SE2VR": "1.1.8.1",
-    "SE2VR.Client": "1.1.8.1",
-    "SE2VR.Simulation": "1.1.8.1",
+    "SE2VR": "1.1.10.1",
+    "SE2VR.Client": "1.1.10.1",
+    "SE2VR.Simulation": "1.1.10.1",
     "System.Runtime": "1.0.0.0",
     "VRage": "4.1.1.97"
   },

@@ -1,0 +1,19 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "SE2VR": "1.1.10.1",
+    "SE2VR.Client": "1.1.10.1",
+    "SE2VR.Simulation": "1.1.10.1",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "SE2VR.Client:SE2VR.Client.WorldObjects.Character.VRBodyHidingDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "e1108e74-b44c-494a-a2b7-8b3a7fb37ecf",
+    "HiddenPresets": {
+      "Full": "c3eec452-93ae-4d19-af33-c71ca4c524b1",
+      "GlovesAndBoots": "aa73f9ee-1ae0-4c4a-992c-20be087f95cd",
+      "Gloves": "92d3eaaf-4704-4915-bd02-13257b24ced4"
+    }
+  }
+}

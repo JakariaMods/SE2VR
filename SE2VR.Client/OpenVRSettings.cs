@@ -22,10 +22,10 @@ public partial class OpenVROptions : ObservableObject, IOptionsPart
     private bool _showCrosshair = true;
 
     /// <summary>
-    /// When true, the character's boots will show with animation. This can improve spatial (orientation) awareness within the scene.
+    /// <inheritdoc cref="BodyMode"/>
     /// </summary>
     [Notify]
-    private bool _showBoots = true;
+    private BodyMode _bodyMode = BodyMode.GlovesAndBoots;
 
     /// <summary>
     /// When true, the VR controller models are rendered at the tracked hands.
@@ -137,4 +137,25 @@ public enum ControlMode
     /// KBM/Gamepad
     /// </summary>
     Other,
+}
+
+/// <summary>
+/// How much of the locally possessed character is visible
+/// </summary>
+public enum BodyMode
+{
+    /// <summary>
+    /// The entire body is visible, except the head.
+    /// </summary>
+    Full,
+
+    /// <summary>
+    /// Only the gloves and the boots are visible.
+    /// </summary>
+    GlovesAndBoots,
+
+    /// <summary>
+    /// Only the gloves are visible.
+    /// </summary>
+    Gloves,
 }
