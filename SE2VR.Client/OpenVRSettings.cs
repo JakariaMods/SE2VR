@@ -25,7 +25,7 @@ public partial class OpenVROptions : ObservableObject, IOptionsPart
     /// <inheritdoc cref="BodyMode"/>
     /// </summary>
     [Notify]
-    private BodyMode _bodyMode = BodyMode.GlovesAndBoots;
+    private BodyMode _bodyMode = BodyMode.Full;
 
     /// <summary>
     /// When true, the VR controller models are rendered at the tracked hands.
@@ -56,6 +56,12 @@ public partial class OpenVROptions : ObservableObject, IOptionsPart
     /// </summary>
     [Notify, Length]
     private float _playerHeight = CHARACTER_HEIGHT;
+
+    /// <summary>
+    /// Multiplier for arm length so that they're not constantly straight
+    /// </summary>
+    [Notify]
+    private float _armLengthMultiplier = 1.15f;
 
     /// <summary>
     /// When true, blocks are placed from the palm of the hand instead of pointing with the controller.

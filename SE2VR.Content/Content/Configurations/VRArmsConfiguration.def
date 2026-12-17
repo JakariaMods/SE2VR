@@ -1,16 +1,23 @@
 {
   "$Bundles": {
-    "Game2": "4.0.0.2907",
-    "SE2VR": "1.1.1.1",
-    "SE2VR.Client": "1.1.1.1",
-    "SE2VR.Simulation": "1.1.1.1",
+    "Game2": "4.1.1.97",
+    "SE2VR": "1.1.10.1",
+    "SE2VR.Client": "1.1.10.1",
+    "SE2VR.Simulation": "1.1.10.1",
     "System.Runtime": "1.0.0.0",
-    "VRage": "4.0.0.2907"
+    "VRage": "4.1.1.97"
   },
   "$Type": "SE2VR.Client:SE2VR.Client.Configurations.VRArmsConfigurationObjectBuilder",
   "$Value": {
     "Guid": "91137d50-0acc-4da9-b4f2-0e9394eb9266",
-    "HeadBone": "HeadBoneParent",
+    "CameraBone": "HeadBoneParent",
+    "HeadBone": "Head1_M",
+    "LeftEyeBone": "Eye_L",
+    "RightEyeBone": "Eye_R",
+    "SpineBone": "Spine1_M",
+    "PelvisBone": "Root_M",
+    "LeftAnkleBone": "Ankle_L",
+    "RightAnkleBone": "Ankle_R",
     "LeftHand": {
       "WristOffset": {
         "Transform": {
@@ -33,10 +40,11 @@
         }
       },
       "WristBone": "Wrist_L",
-      "ElbowPart1Bone": "ElbowPart1_L",
+      "ForearmBone": "ElbowPart1_L",
       "Fingers": [
         {
           "Finger": "Thumb",
+          "CurlDirection": 1.8622531,
           "Joints": [
             {
               "Bone": "ThumbFinger1_L",
@@ -55,6 +63,7 @@
         },
         {
           "Finger": "Index",
+          "CurlDirection": 0,
           "Joints": [
             {
               "Bone": "IndexFinger1_L",
@@ -73,6 +82,7 @@
         },
         {
           "Finger": "Middle",
+          "CurlDirection": 0,
           "Joints": [
             {
               "Bone": "MiddleFinger1_L",
@@ -91,6 +101,7 @@
         },
         {
           "Finger": "Ring",
+          "CurlDirection": 0,
           "Joints": [
             {
               "Bone": "RingFinger1_L",
@@ -109,6 +120,7 @@
         },
         {
           "Finger": "Pinky",
+          "CurlDirection": 0,
           "Joints": [
             {
               "Bone": "PinkyFinger1_L",
@@ -149,10 +161,11 @@
         }
       },
       "WristBone": "Wrist_R",
-      "ElbowPart1Bone": "ElbowPart1_R",
+      "ForearmBone": "ElbowPart1_R",
       "Fingers": [
         {
           "Finger": "Thumb",
+          "CurlDirection": 1.8622531,
           "Joints": [
             {
               "Bone": "ThumbFinger1_R",
@@ -171,6 +184,7 @@
         },
         {
           "Finger": "Index",
+          "CurlDirection": 0,
           "Joints": [
             {
               "Bone": "IndexFinger1_R",
@@ -189,6 +203,7 @@
         },
         {
           "Finger": "Middle",
+          "CurlDirection": 0,
           "Joints": [
             {
               "Bone": "MiddleFinger1_R",
@@ -207,6 +222,7 @@
         },
         {
           "Finger": "Ring",
+          "CurlDirection": 0,
           "Joints": [
             {
               "Bone": "RingFinger1_R",
@@ -225,6 +241,7 @@
         },
         {
           "Finger": "Pinky",
+          "CurlDirection": 0,
           "Joints": [
             {
               "Bone": "PinkyFinger1_R",
@@ -242,6 +259,10 @@
           "TipBone": "PinkyFinger4_R"
         }
       ]
-    }
+    },
+    "NeckRotationRatio": 0.4,
+    "ForearmRotationRatio": 0.75,
+    "ShoulderRange": 0.25,
+    "LookDownOffset": 0.1
   }
 }

@@ -32,10 +32,11 @@
         }
       },
       "WristBone": "Wrist_L",
-      "ElbowPart1Bone": "ElbowPart1_L",
+      "ForearmBone": "ElbowPart1_L",
       "Fingers": [
         {
           "Finger": "Thumb",
+          "CurlDirection": 1.8622531,
           "Joints": [
             {
               "Bone": "ThumbFinger1_L",
@@ -148,10 +149,11 @@
         }
       },
       "WristBone": "Wrist_R",
-      "ElbowPart1Bone": "ElbowPart1_R",
+      "ForearmBone": "ElbowPart1_R",
       "Fingers": [
         {
           "Finger": "Thumb",
+          "CurlDirection": 1.8622531,
           "Joints": [
             {
               "Bone": "ThumbFinger1_R",

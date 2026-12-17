@@ -43,11 +43,12 @@ public partial class VRUpdateSystem : JobSystem
     public class TrackingDataUpdate : JobGroup;
 
     /// <summary>
-    /// Update skeleton
+    /// Update skeleton posing/IK
     /// </summary>
-    [During(typeof(RigUpdateSystem.InverseKinematicsPostRagdollWindow))]
+    [After(typeof(RigUpdateSystem.InverseKinematicsPostRagdollWindow))]
+    [Before(typeof(RigUpdateSystem.RigPoseChangesDeadline))]
     [After(typeof(TrackingDataUpdate))]
-    public class ArmsUpdate : JobGroup;
+    public class SkeletonUpdate : JobGroup;
 
     /// <summary>
     /// Overwrites the transform of the held tool (after bone rigging has updated it)

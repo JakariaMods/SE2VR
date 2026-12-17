@@ -1,12 +1,15 @@
 using Keen.Game2.Client.WorldObjects.Character;
+using Keen.Game2.Simulation.WorldObjects.Shared;
 using Keen.VRage.Animation.Client.Animator;
 using Keen.VRage.Animation.Client.Data;
-using Keen.VRage.Animation.Client.Resources;
+using Keen.VRage.Animation.Client.IK;
 using Keen.VRage.Core;
+using Keen.VRage.Core.EngineComponents;
 using Keen.VRage.Core.Game.Components;
 using Keen.VRage.Core.Game.Systems;
 using Keen.VRage.DCS.Annotations;
 using Keen.VRage.DCS.Components;
+using Keen.VRage.Library.Diagnostics;
 using Keen.VRage.Library.Mathematics;
 using Keen.VRage.Library.Reflection.DependencyInjections;
 using SE2VR.Client.Configurations;
@@ -27,157 +30,281 @@ public partial class VRSkeletonPoseComponent : GameComponent
     [Configuration]
     private readonly VRToolsConfiguration _tools;
 
+    [Service]
+    private readonly IOptions _options;
+
     [Component(CharacterFirstPersonFixedCameraAnimatorStrategyComponent.THIRD_PERSON_ANIMATOR_TAG)]
     private readonly IRiggedAnimator _animator;
 
-    //third person skeleton
-    private Skeleton? _skeleton; 
+    [Component]
+    private readonly SeatableComponent _seatable;
+
+    private PoseContainer _defaultPose;
+    private RelativeTransform _eyeToHead;
+    private float _armLength;
+    private float _legLength;
+
+    private int _camera;
     private int _head;
+    private int _neck;
+    private int _spine;
+    private int _pelvis;
+    private int _leftAnkle;
+    private int _rightAnkle;
+    private (int ShoulderBlade, int Shoulder, int Elbow, int Wrist, int Forearm) _leftArm;
+    private (int ShoulderBlade, int Shoulder, int Elbow, int Wrist, int Forearm) _rightArm;
+    private (int Bone, Finger Finger, Vector3 Axis, float CurlAngle)[] _leftFingerJoints;
+    private (int Bone, Finger Finger, Vector3 Axis, float CurlAngle)[] _rightFingerJoints;
 
-    private int _leftWrist;
-    private int _leftElbowPart1;
-    private int _leftElbow;
-    private (int Bone, Finger Finger, RelativeTransform Reference, Vector3 Axis, float CurlAngle)[] _leftFingerJoints = [];
-
-    private int _rightWrist;
-    private int _rightElbowPart1;
-    private int _rightElbow;
-    private (int Bone, Finger Finger, RelativeTransform Reference, Vector3 Axis, float CurlAngle)[] _rightFingerJoints = [];
-
-    [DoNotPause]
-    [VRUpdateSystem.ArmsUpdate]
-    private void Tick(in VRTrackingData tracking)
+    [Init]
+    protected void Init()
     {
         var skeleton = _animator.Skeleton;
+        _defaultPose = new PoseContainer(skeleton);
+
+        _camera = skeleton.GetBone(_config.CameraBone).Index;
+        _head = skeleton.GetBone(_config.HeadBone).Index;
+        _neck = _defaultPose.GetParentIndex(_head);
+        _spine = skeleton.GetBone(_config.SpineBone).Index;
+        _pelvis = skeleton.GetBone(_config.PelvisBone).Index;
+        _leftAnkle = skeleton.GetBone(_config.LeftAnkleBone).Index;
+        _rightAnkle = skeleton.GetBone(_config.RightAnkleBone).Index;
+        _leftArm = GetArmBones(_config.LeftHand);
+        _rightArm = GetArmBones(_config.RightHand);
+
+        //Rescale arms
+        float armMultiplier = _options.GetOrCreatePart<OpenVROptions>().ArmLengthMultiplier;
+        ScaleBone(_leftArm.Elbow, armMultiplier);
+        ScaleBone(_leftArm.Forearm, armMultiplier);
+        ScaleBone(_leftArm.Wrist, armMultiplier);
+        ScaleBone(_rightArm.Elbow, armMultiplier);
+        ScaleBone(_rightArm.Forearm, armMultiplier);
+        ScaleBone(_rightArm.Wrist, armMultiplier);
+
+        _armLength = _defaultPose.GetRelative(_leftArm.Wrist).Position.Length() + _defaultPose.GetRelative(_leftArm.Elbow).Position.Length();
+        _legLength = _defaultPose.GetRelative(_leftAnkle).Position.Length() + _defaultPose.GetRelative(_defaultPose.GetParentIndex(_leftAnkle)).Position.Length();
+
+        Assert.False(_armLength == 0);
+        Assert.False(_legLength == 0);
+
+        var eyeOffset = (_defaultPose.GetRelative(skeleton.GetBone(_config.LeftEyeBone).Index).Position + _defaultPose.GetRelative(skeleton.GetBone(_config.RightEyeBone).Index).Position) / 2;
+        RelativeTransform defaultHead = _defaultPose.GetAbsolute(_head);
+        _eyeToHead = new RelativeTransform(-(defaultHead.Orientation * eyeOffset), defaultHead.Orientation);
+
+        _leftFingerJoints = CreateFingerJoints(_config.LeftHand, sign: 1);
+        _rightFingerJoints = CreateFingerJoints(_config.RightHand, sign: -1);
+
+        (int ShoulderBlade, int Shoulder, int Elbow, int Wrist, int Forearm) GetArmBones(Hand hand)
+        {
+            int wrist = skeleton.GetBone(hand.WristBone).Index;
+            int forearm = skeleton.GetBone(hand.ForearmBone).Index;
+            int elbow = _defaultPose.GetParentIndex(wrist);
+            int shoulder = _defaultPose.GetParentIndex(elbow);
+            int shoulderBlade = _defaultPose.GetParentIndex(shoulder);
+            return (shoulderBlade, shoulder, elbow, wrist, forearm);
+        }
+
+        void ScaleBone(int bone, float multiplier)
+        {
+            var transform = _defaultPose.GetRelative(bone);
+            transform.Position *= multiplier;
+            _defaultPose.SetRelative(bone, transform);
+        }
+
+        // Derive the curl axis of every finger joint from the default/rest pose
+        (int Bone, Finger Finger, Vector3 Axis, float CurlAngle)[] CreateFingerJoints
+        (
+            Hand hand,
+            int sign
+        )
+        {
+            var wrist = skeleton.GetBone(hand.WristBone);
+
+            var index = hand.GetKnuckle(skeleton, Finger.Index);
+            var middle = hand.GetKnuckle(skeleton, Finger.Middle);
+            var pinky = hand.GetKnuckle(skeleton, Finger.Pinky);
+
+            var forward = Vector3.Normalize(_defaultPose.GetAbsolute(middle.Index).Translation - _defaultPose.GetAbsolute(wrist.Index).Translation);
+            var across = Vector3.Normalize(_defaultPose.GetAbsolute(index.Index).Translation - _defaultPose.GetAbsolute(pinky.Index).Translation);
+            var palm = Vector3.Normalize(Vector3.Cross(forward, across)) * sign;
+
+            var joints = new List<(int Bone, Finger Finger, Vector3 Axis, float CurlAngle)>();
+            foreach (var finger in hand.Fingers)
+            {
+                var bend = (palm * MathF.Cos(finger.CurlDirection)) - (across * MathF.Sin(finger.CurlDirection));
+
+                for (int joint = 0; joint < finger.Joints.Length; joint++)
+                {
+                    var bone = skeleton.GetBone(finger.Joints[joint].Bone);
+                    var next = skeleton.GetBone(joint + 1 < finger.Joints.Length ? finger.Joints[joint + 1].Bone : finger.TipBone);
+                    var direction = Vector3.Normalize(_defaultPose.GetAbsolute(next.Index).Translation - _defaultPose.GetAbsolute(bone.Index).Translation);
+
+                    var axis = Vector3.Normalize(Vector3.Cross(direction, bend));
+                    var parentOrientation = Quaternion.CreateFromRotationMatrix(_defaultPose.GetAbsolute(bone.Parent));
+                    joints.Add((bone.Index, finger.Finger, Quaternion.Conjugate(parentOrientation) * axis, finger.Joints[joint].CurlAngle));
+                }
+            }
+
+            return joints.ToArray();
+        }
+    }
+
+    [DoNotPause]
+    [VRUpdateSystem.SkeletonUpdate]
+    private void Tick(in VRTrackingData tracking)
+    {
         var pose = _animator.GetPose();
 
-        if (_skeleton != skeleton)
+        using (pose.EnterSpanReadRelative(out _)) { } //Force update of relative poses
+
+        if (tracking.HeadTracked)
         {
-            _skeleton = skeleton;
-            _head = skeleton.GetBone(_config.HeadBone).Index;
-            ResolveArmBones(skeleton, _config.LeftHand, sign: 1, out _leftWrist, out _leftElbowPart1, out _leftElbow, out _leftFingerJoints);
-            ResolveArmBones(skeleton, _config.RightHand, sign: -1, out _rightWrist, out _rightElbowPart1, out _rightElbow, out _rightFingerJoints);
+            PoseBody(pose, tracking.Head);
         }
 
         if (tracking.LeftTracked)
         {
             var controller = tracking.LeftHand * RelativeTransform.Inverse(_tools.LeftControllerGrip);
-            PoseArm(ref pose, _leftWrist, _leftElbowPart1, _leftElbow, controller * _config.LeftHand.WristOffset);
-            PoseFingers(ref pose, _leftFingerJoints, tracking.LeftFingers);
+            PoseArm(pose, _leftArm, Vector3.Left, controller * _config.LeftHand.WristOffset);
+            PoseFingers(pose, _leftFingerJoints, tracking.LeftFingers);
         }
 
         if (tracking.RightTracked)
         {
             var controller = tracking.RightHand * RelativeTransform.Inverse(_tools.RightControllerGrip);
-            PoseArm(ref pose, _rightWrist, _rightElbowPart1, _rightElbow, controller * _config.RightHand.WristOffset);
-            PoseFingers(ref pose, _rightFingerJoints, tracking.RightFingers);
+            PoseArm(pose, _rightArm, Vector3.Right, controller * _config.RightHand.WristOffset);
+            PoseFingers(pose, _rightFingerJoints, tracking.RightFingers);
         }
 
-        if (tracking.HeadTracked)
+        pose.Pipeline.MarkChanged(PoseStage.PostRagdollIK);
+    }
+
+    private void PoseBody(PoseContainer.PoseReference pose, in RelativeTransform head)
+    {
+        var headTransform = head * _eyeToHead; //Head is ground truth
+
+        pose.SetRelative(_neck, _defaultPose.GetRelative(_neck));
+        var bentNeck = headTransform.Orientation * Quaternion.Conjugate(_defaultPose.GetRelative(_head).Orientation);
+        RelativeTransform straightNeck = pose.GetAbsolute(_neck);
+        var neckOrientation = Quaternion.Normalize(Quaternion.Slerp(straightNeck.Orientation, bentNeck, _config.NeckRotationRatio));
+        var neckTransform = new RelativeTransform(headTransform.Position - (neckOrientation * _defaultPose.GetRelative(_head).Position), neckOrientation);
+
+        var bodyTarget = neckTransform.Position + GetLookDownOffset(head.Orientation);
+        if (_seatable.CurrentSeat != null)
         {
-            pose.SetAbsolute(_head, tracking.Head);
+            //Lean forward/back from the spine root
+            RelativeTransform spine = pose.GetAbsolute(_spine);
+            spine.Orientation = Quaternion.CreateFromTwoVectors(pose.GetAbsolute(_neck).Translation - spine.Position, bodyTarget - spine.Position) * spine.Orientation;
+            SetAbsolute(pose, _spine, spine);
         }
 
-        static void PoseArm(ref PoseContainer.PoseReference pose, int wrist, int elbowPart1, int elbow, RelativeTransform transform)
-        {
-            RelativeTransform absoluteWrist = pose.GetAbsolute(wrist);
-            RelativeTransform absoluteElbowPart1 = pose.GetAbsolute(elbowPart1);
-            RelativeTransform absoluteElbow = pose.GetAbsolute(elbow);
+        var bodyOffset = bodyTarget - pose.GetAbsolute(_neck).Translation;
+        var footOffset = new Vector3(bodyOffset.X, 0, bodyOffset.Z);
+        RelativeTransform leftAnkle = pose.GetAbsolute(_leftAnkle);
+        RelativeTransform rightAnkle = pose.GetAbsolute(_rightAnkle);
+        leftAnkle.Position += footOffset;
+        rightAnkle.Position += footOffset;
 
-            var relativeElbowToWrist = RelativeTransform.GetRelativeTransform(absoluteElbow, absoluteWrist);
-            var relativeElbowPart1ToWrist = RelativeTransform.GetRelativeTransform(absoluteElbowPart1, absoluteWrist);
-            pose.SetAbsolute(elbow, transform * relativeElbowToWrist);
-            pose.SetAbsolute(elbowPart1, transform * relativeElbowPart1ToWrist);
-            pose.SetRelative(wrist, RelativeTransform.GetRelativeTransform(transform, transform * relativeElbowToWrist));
-        }
+        RelativeTransform pelvis = pose.GetAbsolute(_pelvis);
+        pelvis.Position += bodyOffset;
 
-        static void PoseFingers
-        (
-            ref PoseContainer.PoseReference pose, 
-            (int Bone, Finger Finger, RelativeTransform Reference, Vector3 Axis, float CurlAngle)[] joints, 
-            VRFingerCurls curls
-        )
-        {
-            if (!curls.Tracked)
-                return;
+        SetAbsolute(pose, _pelvis, pelvis); //Order matters
+        SetAbsolute(pose, _neck, neckTransform);
+        SetAbsolute(pose, _head, headTransform);
 
-            foreach (var joint in joints)
-            {
-                float fingerCurl = joint.Finger switch
-                {
-                    Finger.Thumb => curls.Thumb,
-                    Finger.Index => curls.Index,
-                    Finger.Middle => curls.Middle,
-                    Finger.Ring => curls.Ring,
-                    _ => curls.Pinky
-                };
+        PoseLeg(pose, _leftAnkle, leftAnkle);
+        PoseLeg(pose, _rightAnkle, rightAnkle);
 
-                var curl = Quaternion.CreateFromAxisAngle(joint.Axis, Math.Clamp(fingerCurl, 0, 1) * joint.CurlAngle);
-                pose.SetRelative(joint.Bone, new RelativeTransform(joint.Reference.Position, curl * joint.Reference.Orientation));
-            }
-        }
+        pose.SetAbsolute(_camera, head);
+    }
+
+    private void PoseLeg(PoseContainer.PoseReference pose, int ankle, in RelativeTransform target)
+    {
+        RelativeTransform defaultAnkle = _defaultPose.GetAbsolute(ankle);
+        PoseLimb(pose, ankle, _legLength, target, bend: target.Orientation * Quaternion.Conjugate(defaultAnkle.Orientation) * Vector3.Forward);
+    }
+
+    private void PoseArm(PoseContainer.PoseReference pose, (int ShoulderBlade, int Shoulder, int Elbow, int Wrist, int Forearm) arm, Vector3 outward, in RelativeTransform wrist)
+    {
+        pose.SetRelative(arm.ShoulderBlade, _defaultPose.GetRelative(arm.ShoulderBlade));
+        pose.SetRelative(arm.Shoulder, _defaultPose.GetRelative(arm.Shoulder));
+
+        var shoulderToWrist = wrist.Position - pose.GetAbsolute(arm.Shoulder).Translation;
+        RelativeTransform shoulderBladeTransform = pose.GetAbsolute(arm.ShoulderBlade);
+        var outOfReach = shoulderToWrist - Vector3.ClampToSphere(shoulderToWrist, _armLength);
+        shoulderBladeTransform.Position += Vector3.ClampToSphere(outOfReach, _config.ShoulderRange);
+        SetAbsolute(pose, arm.ShoulderBlade, shoulderBladeTransform);
+
+        PoseLimb(pose, arm.Wrist, _armLength, wrist, bend: Vector3.Down + outward);
+
+        // Roll the forearm (partially) with the wrist
+        RelativeTransform elbow = pose.GetAbsolute(arm.Elbow);
+        var defaultWrist = _defaultPose.GetRelative(arm.Wrist);
+        var straightElbow = wrist.Orientation * Quaternion.Conjugate(defaultWrist.Orientation);
+        var rolledElbow = Quaternion.CreateFromTwoVectors(straightElbow * defaultWrist.Position, wrist.Position - elbow.Position) * straightElbow;
+        elbow.Orientation = Quaternion.Normalize(Quaternion.Slerp(elbow.Orientation, rolledElbow, _config.ForearmRotationRatio));
+        SetAbsolute(pose, arm.Forearm, elbow * _defaultPose.GetRelative(arm.Forearm));
     }
 
     /// <summary>
-    /// Resolve the bone indices of an arm and how the fingers should be animated
+    /// Moves the end of an arm or leg to the target with IK
     /// </summary>
-    private static void ResolveArmBones
-    (
-        Skeleton skeleton,
-        Hand hand, 
-        int sign, 
-        out int wrist, 
-        out int elbowPart1, 
-        out int elbow, 
-        out (int Bone, Finger Finger, RelativeTransform Reference, Vector3 Axis, float CurlAngle)[] fingerJoints
-    )
+    private void PoseLimb(PoseContainer.PoseReference pose, int endBone, float limbLength, in RelativeTransform target, Vector3 bend)
     {
-        var wristBone = skeleton.GetBone(hand.WristBone);
+        int middle = _defaultPose.GetParentIndex(endBone);
+        int root = _defaultPose.GetParentIndex(middle);
+        pose.SetRelative(root, _defaultPose.GetRelative(root));
 
-        wrist = wristBone.Index;
-        elbowPart1 = skeleton.GetBone(hand.ElbowPart1Bone).Index;
-        elbow = wristBone.Parent;
-        fingerJoints = CreateFingerJoints(skeleton, hand, sign, wristBone);
+        var direction = target.Position - pose.GetAbsolute(root).Translation;
+        float stretch = Math.Max(1, direction.Length() / limbLength);
+        var middlePose = _defaultPose.GetRelative(middle);
+        var endPose = _defaultPose.GetRelative(endBone);
+        middlePose.Position *= stretch;
+        endPose.Position *= stretch;
+        pose.SetRelative(middle, middlePose);
+        pose.SetRelative(endBone, endPose);
+
+        var pole = Vector3.Normalize(Vector3.Cross(bend, direction));
+        InverseKinematicsHelper.SolveTwoBonesIkPositionInPoseAndApply(pose, root, middle, endBone, target.Position, pole);
+        SetAbsolute(pose, endBone, target);
     }
 
-    /// <summary>
-    /// Derives the curl axis of every finger joint from the reference pose, so it does not depend on how the bones are oriented
-    /// </summary>
-    private static (int Bone, Finger Finger, RelativeTransform Reference, Vector3 CurlAxis, float CurlAngle)[] CreateFingerJoints
+    private void SetAbsolute(PoseContainer.PoseReference pose, int bone, in RelativeTransform transform)
+    {
+        pose.SetRelative(bone, RelativeTransform.GetRelativeTransform(transform, pose.GetAbsolute(_defaultPose.GetParentIndex(bone))));
+    }
+
+    private Vector3 GetLookDownOffset(Quaternion head)
+    {
+        var backward = Vector3.Normalize(Vector3.Cross(head.GetRight(), Vector3.Up));
+        float lookDownRatio = Math.Max(0, Vector3.Dot(head.GetForward(), Vector3.Down));
+        return backward * (lookDownRatio * _config.LookDownOffset);
+    }
+
+    private void PoseFingers
     (
-        Skeleton skeleton,
-        Hand hand, 
-        int sign,
-        SkeletonBone wrist
+        PoseContainer.PoseReference pose,
+        (int Bone, Finger Finger, Vector3 Axis, float CurlAngle)[] joints,
+        VRFingerCurls curls
     )
     {
-        var reference = new PoseContainer(skeleton);
-        
-        var index = hand.GetKnuckle(skeleton, Finger.Index);
-        var middle = hand.GetKnuckle(skeleton, Finger.Middle);
-        var pinky = hand.GetKnuckle(skeleton, Finger.Pinky);
-        
-        var forward = Vector3.Normalize(reference.GetAbsolute(middle.Index).Translation - reference.GetAbsolute(wrist.Index).Translation);
-        var across = Vector3.Normalize(reference.GetAbsolute(index.Index).Translation - reference.GetAbsolute(pinky.Index).Translation);
-        var palm = Vector3.Normalize(Vector3.Cross(forward, across)) * sign;
+        if (!curls.Tracked)
+            return;
 
-        var joints = new List<(int Bone, Finger Finger, RelativeTransform Reference, Vector3 Axis, float CurlAngle)>();
-        foreach (var finger in hand.Fingers)
+        foreach (var joint in joints)
         {
-            var bend = finger.Finger == Finger.Thumb ? Vector3.Normalize(palm - across) : palm;
-
-            for (int joint = 0; joint < finger.Joints.Length; joint++)
+            float fingerCurl = joint.Finger switch
             {
-                var bone = skeleton.GetBone(finger.Joints[joint].Bone);
-                var next = skeleton.GetBone(joint + 1 < finger.Joints.Length ? finger.Joints[joint + 1].Bone : finger.TipBone);
-                var direction = Vector3.Normalize(reference.GetAbsolute(next.Index).Translation - reference.GetAbsolute(bone.Index).Translation);
+                Finger.Thumb => curls.Thumb,
+                Finger.Index => curls.Index,
+                Finger.Middle => curls.Middle,
+                Finger.Ring => curls.Ring,
+                _ => curls.Pinky
+            };
 
-                var axis = Vector3.Normalize(Vector3.Cross(direction, bend));
-                var parentOrientation = Quaternion.CreateFromRotationMatrix(reference.GetAbsolute(bone.Parent));
-                joints.Add((bone.Index, finger.Finger, reference.GetRelative(bone.Index), Vector3.Transform(axis, Quaternion.Conjugate(parentOrientation)), finger.Joints[joint].CurlAngle));
-            }
+            var curl = Quaternion.CreateFromAxisAngle(joint.Axis, Math.Clamp(fingerCurl, 0, 1) * joint.CurlAngle);
+            var defaultBone = _defaultPose.GetRelative(joint.Bone);
+            pose.SetRelative(joint.Bone, new RelativeTransform(defaultBone.Position, curl * defaultBone.Orientation));
         }
-
-        return joints.ToArray();
     }
 }

@@ -1,11 +1,11 @@
 {
   "$Bundles": {
-    "Game2": "4.0.0.2907",
-    "SE2VR": "1.1.1.1",
-    "SE2VR.Client": "1.1.1.1",
-    "SE2VR.Simulation": "1.1.1.1",
+    "Game2": "4.1.1.97",
+    "SE2VR": "1.1.10.1",
+    "SE2VR.Client": "1.1.10.1",
+    "SE2VR.Simulation": "1.1.10.1",
     "System.Runtime": "1.0.0.0",
-    "VRage": "4.0.0.2907"
+    "VRage": "4.1.1.97"
   },
   "$Type": "VRage:Keen.VRage.ContentPipeline.Metafiles.MetaData",
   "$Value": {
@@ -13,7 +13,7 @@
     "InternalItems": [
       {
         "$Type": "VRage:Keen.VRage.ContentPipeline.Project.Structure.FileInfoMetaDataItem",
-        "FileHash": "qXwtud6OwhL6mDiVmBeDIw=="
+        "FileHash": "rfCQWs2iZFDUMNcc0GQFsw=="
       },
       {
         "$Type": "VRage:Keen.VRage.ContentPipeline.Project.Features.AssetProcessing.AssetProcessingMetaDataItem",
@@ -23,14 +23,14 @@
         },
         "ContentFiles": {
           "MainOutput": {
-            "FileHash": "6RrTGscCTijAbGrjMW/1pw==",
+            "FileHash": "cFHoE1hEflYGy5lwg0aXsA==",
             "FileName": "VRArmsConfiguration.def"
           },
           "AdditionalOutputs": []
         },
         "Problems": [],
         "DependenciesHashes": [],
-        "AssetHash": "qXwtud6OwhL6mDiVmBeDIw==",
+        "AssetHash": "rfCQWs2iZFDUMNcc0GQFsw==",
         "OverrideDetachedState": false,
         "IgnoredErrors": "None"
       }
