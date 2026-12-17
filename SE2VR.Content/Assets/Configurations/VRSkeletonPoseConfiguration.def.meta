@@ -13,7 +13,7 @@
     "InternalItems": [
       {
         "$Type": "VRage:Keen.VRage.ContentPipeline.Project.Structure.FileInfoMetaDataItem",
-        "FileHash": "rfCQWs2iZFDUMNcc0GQFsw=="
+        "FileHash": "J9UtrNSPGiUNcCffVP66xg=="
       },
       {
         "$Type": "VRage:Keen.VRage.ContentPipeline.Project.Features.AssetProcessing.AssetProcessingMetaDataItem",
@@ -23,14 +23,14 @@
         },
         "ContentFiles": {
           "MainOutput": {
-            "FileHash": "cFHoE1hEflYGy5lwg0aXsA==",
-            "FileName": "VRArmsConfiguration.def"
+            "FileHash": "veRGD8TriCfPRhIiKgb5NA==",
+            "FileName": "VRSkeletonPoseConfiguration.def"
           },
           "AdditionalOutputs": []
         },
         "Problems": [],
         "DependenciesHashes": [],
-        "AssetHash": "rfCQWs2iZFDUMNcc0GQFsw==",
+        "AssetHash": "J9UtrNSPGiUNcCffVP66xg==",
         "OverrideDetachedState": false,
         "IgnoredErrors": "None"
       }

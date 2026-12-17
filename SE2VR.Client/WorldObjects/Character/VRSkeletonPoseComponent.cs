@@ -15,7 +15,7 @@ using Keen.VRage.Library.Reflection.DependencyInjections;
 using SE2VR.Client.Configurations;
 using SE2VR.Client.GameSystems;
 using SE2VR.Simulation.WorldObjects.Characters;
-using static SE2VR.Client.Configurations.VRArmsConfiguration;
+using static SE2VR.Client.Configurations.VRSkeletonPoseConfiguration;
 
 namespace SE2VR.Client.WorldObjects.Character;
 
@@ -25,7 +25,7 @@ namespace SE2VR.Client.WorldObjects.Character;
 public partial class VRSkeletonPoseComponent : GameComponent
 {
     [Configuration]
-    private readonly VRArmsConfiguration _config;
+    private readonly VRSkeletonPoseConfiguration _config;
 
     [Configuration]
     private readonly VRToolsConfiguration _tools;

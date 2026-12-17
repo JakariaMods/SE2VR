@@ -13,7 +13,7 @@ namespace SE2VR.Client.Configurations;
 /// <summary>
 /// Configuration for animating the body of VR players
 /// </summary>
-public partial class VRArmsConfiguration : Configuration
+public partial class VRSkeletonPoseConfiguration : Configuration
 {
     /// <summary>
     /// Bone the camera is attached to for positioning the head lights
