@@ -1,11 +1,11 @@
 {
   "$Bundles": {
-    "Game2": "4.0.0.3165",
-    "SE2VR": "1.1.2.1",
-    "SE2VR.Client": "1.1.2.1",
-    "SE2VR.Simulation": "1.1.2.1",
+    "Game2": "4.1.1.97",
+    "SE2VR": "1.1.10.1",
+    "SE2VR.Client": "1.1.10.1",
+    "SE2VR.Simulation": "1.1.10.1",
     "System.Runtime": "1.0.0.0",
-    "VRage": "4.0.0.3165"
+    "VRage": "4.1.1.97"
   },
   "$Type": "VRage:Keen.VRage.ContentPipeline.Metafiles.MetaData",
   "$Value": {
@@ -13,7 +13,7 @@
     "InternalItems": [
       {
         "$Type": "VRage:Keen.VRage.ContentPipeline.Project.Structure.FileInfoMetaDataItem",
-        "FileHash": "5gRfTqrxLQICRIE0sTd6/w=="
+        "FileHash": "4SKvwIBh04ltq0kf5b1auA=="
       },
       {
         "$Type": "VRage:Keen.VRage.ContentPipeline.Project.Features.AssetProcessing.AssetProcessingMetaDataItem",
@@ -23,14 +23,14 @@
         },
         "ContentFiles": {
           "MainOutput": {
-            "FileHash": "wKU32sQHFYyqnYzSRINmfQ==",
+            "FileHash": "/KzAo6Q+9T8Jtd+w1L2VdQ==",
             "FileName": "HandDrill_VRDummies.def"
           },
           "AdditionalOutputs": []
         },
         "Problems": [],
         "DependenciesHashes": [],
-        "AssetHash": "5gRfTqrxLQICRIE0sTd6/w==",
+        "AssetHash": "4SKvwIBh04ltq0kf5b1auA==",
         "OverrideDetachedState": false,
         "IgnoredErrors": "None"
       }

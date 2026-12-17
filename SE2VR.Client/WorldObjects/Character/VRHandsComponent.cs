@@ -173,6 +173,9 @@ public partial class VRHandsComponent : Component, IInSceneListener
                             if (!MathHelper.IsValid(swing))
                                 swing = Quaternion.Identity;
 
+                            float aimRatio = Math.Min(Vector3.Distance(pivot, supportPosition) / _tools.MinTwoHandedAimDistance, 1);
+                            swing = Quaternion.Slerp(Quaternion.Identity, swing, aimRatio);
+
                             toolRt = new RelativeTransform(pivot + swing * (toolRt.Position - pivot), swing * toolRt.Orientation);
 
                             TwoHanded = true;

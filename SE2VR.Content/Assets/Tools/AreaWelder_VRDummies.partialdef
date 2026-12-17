@@ -13,7 +13,8 @@
         "$DeltaEncoded": true,
         "Keys": [
           "806cb958-f434-4401-bd3c-ea27e9e2cf52",
-          "d5891f61-ed0b-4839-910d-9139939512f9"
+          "d5891f61-ed0b-4839-910d-9139939512f9",
+          "80ffbd20-d11d-43a2-b189-9bc0a12cc4c1"
         ],
         "Changed": [
           {
@@ -59,9 +60,9 @@
               "Transform": {
                 "Transform": {
                   "Position": {
-                    "X": 0,
-                    "Y": 0,
-                    "Z": 0
+                    "X": -0.039,
+                    "Y": -0.0382,
+                    "Z": 0.0059
                   },
                   "Orientation": {
                     "X": 0,
@@ -85,11 +86,47 @@
               "SupportingFracture": null,
               "HighlightSection": null
             }
+          },
+          {
+            "Kind": "Insert",
+            "Index": 2,
+            "Value": {
+              "Name": "VRSupportHandFixed",
+              "Transform": {
+                "Transform": {
+                  "Position": {
+                    "X": 0.04,
+                    "Y": -0.137,
+                    "Z": 0.029
+                  },
+                  "Orientation": {
+                    "X": -0.6124,
+                    "Y": -0.7646,
+                    "Z": 0.1454,
+                    "W": 0.1387
+                  }
+                },
+                "EulerHint": {
+                  "X": 3,
+                  "Y": -157,
+                  "Z": 78
+                }
+              },
+              "Scale": {
+                "X": 1,
+                "Y": 1,
+                "Z": 1
+              },
+              "Type": "e0c55975-510c-4bb7-93aa-53692f2cdfed",
+              "SupportingFracture": null,
+              "HighlightSection": null
+            }
           }
         ],
         "Removed": [
           "53ee40b5-01fd-4edf-9cff-8208ed783694",
-          "3076823d-8e39-447a-b926-efe11836783e"
+          "3076823d-8e39-447a-b926-efe11836783e",
+          "26503208-4a6d-4f60-be32-b54ef1b7bba0"
         ]
       }
     },

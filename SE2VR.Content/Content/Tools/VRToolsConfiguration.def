@@ -1,11 +1,11 @@
 {
   "$Bundles": {
-    "Game2": "4.0.0.3165",
-    "SE2VR": "1.1.3.1",
-    "SE2VR.Client": "1.1.3.1",
-    "SE2VR.Simulation": "1.1.3.1",
+    "Game2": "4.1.1.97",
+    "SE2VR": "1.1.10.1",
+    "SE2VR.Client": "1.1.10.1",
+    "SE2VR.Simulation": "1.1.10.1",
     "System.Runtime": "1.0.0.0",
-    "VRage": "4.0.0.3165"
+    "VRage": "4.1.1.97"
   },
   "$Type": "SE2VR.Client:SE2VR.Client.Configurations.VRToolsConfigurationObjectBuilder",
   "$Value": {
@@ -14,12 +14,13 @@
     "HandDummy": "b7069463-1012-4a28-af7d-cf9f08e932c0",
     "SecondaryGripDummy": "4df8cfdb-c414-4f47-8ee9-51dc283a4313",
     "FixedSecondaryGripDummy": "e0c55975-510c-4bb7-93aa-53692f2cdfed",
+    "MinTwoHandedAimDistance": 0.15,
     "LeftControllerGrip": {
       "Transform": {
         "Position": {
-          "X": -0.0039,
-          "Y": 0.0037,
-          "Z": 0.0759
+          "X": -0.0159,
+          "Y": -0.0143,
+          "Z": 0.112
         },
         "Orientation": {
           "X": -0.2908,
@@ -37,9 +38,9 @@
     "RightControllerGrip": {
       "Transform": {
         "Position": {
-          "X": 0.0039,
-          "Y": 0.0037,
-          "Z": 0.0759
+          "X": 0.0159,
+          "Y": -0.0143,
+          "Z": 0.112
         },
         "Orientation": {
           "X": -0.2908,

@@ -30,6 +30,12 @@ public partial class VRToolsConfiguration : Configuration
     public DummyTypeDefinition FixedSecondaryGripDummy { get; private set; }
 
     /// <summary>
+    /// Minimum distance between two grips where the left hand fully aims it.
+    /// The left hand aims proportionally less when the grips are closer.
+    /// </summary>
+    public float MinTwoHandedAimDistance { get; private set; } = 0.15f;
+
+    /// <summary>
     /// Grip of the left hand relative to the tracked (raw) controller pose, that <see cref="SecondaryGripDummy"/> is aligned with
     /// </summary>
     public RelativeTransformWithEulerHint LeftControllerGrip { get; private set; } = RelativeTransformWithEulerHint.Identity;

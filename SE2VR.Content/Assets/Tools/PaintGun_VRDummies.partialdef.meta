@@ -1,11 +1,11 @@
 {
   "$Bundles": {
-    "Game2": "4.0.0.3165",
-    "SE2VR": "1.1.3.1",
-    "SE2VR.Client": "1.1.3.1",
-    "SE2VR.Simulation": "1.1.3.1",
+    "Game2": "4.1.1.97",
+    "SE2VR": "1.1.10.1",
+    "SE2VR.Client": "1.1.10.1",
+    "SE2VR.Simulation": "1.1.10.1",
     "System.Runtime": "1.0.0.0",
-    "VRage": "4.0.0.3165"
+    "VRage": "4.1.1.97"
   },
   "$Type": "VRage:Keen.VRage.ContentPipeline.Metafiles.MetaData",
   "$Value": {
@@ -13,7 +13,7 @@
     "InternalItems": [
       {
         "$Type": "VRage:Keen.VRage.ContentPipeline.Project.Structure.FileInfoMetaDataItem",
-        "FileHash": "RhBY2SyYAeTR+TS11f8J+Q=="
+        "FileHash": "wYL97Z0S3WDl7hLWdDHmTQ=="
       },
       {
         "$Type": "VRage:Keen.VRage.ContentPipeline.Project.Features.AssetProcessing.AssetProcessingMetaDataItem",
@@ -23,14 +23,14 @@
         },
         "ContentFiles": {
           "MainOutput": {
-            "FileHash": "9IEHutfrj7X6xXahIFiLcg==",
+            "FileHash": "Jkk1kIefhf82v+Coq+X2qw==",
             "FileName": "PaintGun_VRDummies.def"
           },
           "AdditionalOutputs": []
         },
         "Problems": [],
         "DependenciesHashes": [],
-        "AssetHash": "RhBY2SyYAeTR+TS11f8J+Q==",
+        "AssetHash": "wYL97Z0S3WDl7hLWdDHmTQ==",
         "OverrideDetachedState": false,
         "IgnoredErrors": "None"
       }

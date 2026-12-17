@@ -1,11 +1,11 @@
 {
   "$Bundles": {
-    "Game2": "4.0.0.3165",
-    "SE2VR": "1.1.3.1",
-    "SE2VR.Client": "1.1.3.1",
-    "SE2VR.Simulation": "1.1.3.1",
+    "Game2": "4.1.1.97",
+    "SE2VR": "1.1.10.1",
+    "SE2VR.Client": "1.1.10.1",
+    "SE2VR.Simulation": "1.1.10.1",
     "System.Runtime": "1.0.0.0",
-    "VRage": "4.0.0.3165"
+    "VRage": "4.1.1.97"
   },
   "$Type": "VRage:Keen.VRage.ContentPipeline.Metafiles.MetaData",
   "$Value": {
@@ -13,7 +13,7 @@
     "InternalItems": [
       {
         "$Type": "VRage:Keen.VRage.ContentPipeline.Project.Structure.FileInfoMetaDataItem",
-        "FileHash": "svIz0QurB3Amh/DDJii/IA=="
+        "FileHash": "OyqweqI9lpjN31GnpX7SHA=="
       },
       {
         "$Type": "VRage:Keen.VRage.ContentPipeline.Project.Features.AssetProcessing.AssetProcessingMetaDataItem",
@@ -23,14 +23,14 @@
         },
         "ContentFiles": {
           "MainOutput": {
-            "FileHash": "XQ7/Emdin1AmY8rOauiEtg==",
+            "FileHash": "5RSWmUSVEg3JO/U2zp1CQQ==",
             "FileName": "DebugGun_VRDummies.def"
           },
           "AdditionalOutputs": []
         },
         "Problems": [],
         "DependenciesHashes": [],
-        "AssetHash": "svIz0QurB3Amh/DDJii/IA==",
+        "AssetHash": "OyqweqI9lpjN31GnpX7SHA==",
         "OverrideDetachedState": false,
         "IgnoredErrors": "None"
       }

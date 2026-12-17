@@ -10,7 +10,8 @@
       "$DeltaEncoded": true,
       "Keys": [
         "a575cb97-eb2a-413b-945e-9b8e7f0a72d5",
-        "cea82196-9d2c-49ec-9bf0-5475be8684b9"
+        "cea82196-9d2c-49ec-9bf0-5475be8684b9",
+        "54cfdd0d-0efe-42fd-bd9d-84bda1c2909e"
       ],
       "Changed": [
         {
@@ -56,9 +57,9 @@
             "Transform": {
               "Transform": {
                 "Position": {
-                  "X": 0,
-                  "Y": 0.02,
-                  "Z": 0.04
+                  "X": 0.0046,
+                  "Y": -0.002,
+                  "Z": 0.0251
                 },
                 "Orientation": {
                   "X": 0,
@@ -79,6 +80,41 @@
               "Z": 1
             },
             "Type": "b7069463-1012-4a28-af7d-cf9f08e932c0",
+            "SupportingFracture": null,
+            "HighlightSection": null
+          }
+        },
+        {
+          "Kind": "Insert",
+          "Index": 2,
+          "Value": {
+            "Name": "VRSupportHandFixed",
+            "Transform": {
+              "Transform": {
+                "Position": {
+                  "X": -0.0054,
+                  "Y": -0.0368,
+                  "Z": 0.0272
+                },
+                "Orientation": {
+                  "X": -0.006,
+                  "Y": -0.1829,
+                  "Z": -0.0632,
+                  "W": 0.9811
+                }
+              },
+              "EulerHint": {
+                "X": -2,
+                "Y": -21,
+                "Z": -7
+              }
+            },
+            "Scale": {
+              "X": 1,
+              "Y": 1,
+              "Z": 1
+            },
+            "Type": "e0c55975-510c-4bb7-93aa-53692f2cdfed",
             "SupportingFracture": null,
             "HighlightSection": null
           }
