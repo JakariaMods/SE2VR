@@ -7,9 +7,11 @@ https://www.youtube.com/watch?v=B1hnT4PmXbg
 
 # Compiling:
 
+**Requires [Space Engineers 2](https://store.steampowered.com/app/1133870/Space_Engineers_2/) and [.NET 9 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/9.0)**
+
 **1.** Run **SetupRepository.bat** to create a symlink to the SE2 DLLs
 
-**2.** Open the solution and compile SE2VR in Debug or Release configuration (or run "dotnet build SE2VR.sln" in command prompt)
+**2.** Open the solution and build SE2VR in Release configuration (or run "dotnet build SE2VR.sln" in command prompt)
 
 # Running/Installation:
 
