@@ -30,6 +30,9 @@ public partial class VRSkeletonPoseComponent : GameComponent
     [Configuration]
     private readonly VRToolsConfiguration _tools;
 
+    [Configuration]
+    private readonly VRCharacterConfiguration _character;
+
     [Service]
     private readonly IOptions _options;
 
@@ -43,6 +46,7 @@ public partial class VRSkeletonPoseComponent : GameComponent
     private RelativeTransform _eyeToHead;
     private float _armLength;
     private float _legLength;
+    private Vector3 _bodyForwardWorld = Vector3.Forward;
 
     private int _camera;
     private int _head;
@@ -151,7 +155,7 @@ public partial class VRSkeletonPoseComponent : GameComponent
 
     [DoNotPause]
     [VRUpdateSystem.SkeletonUpdate]
-    private void Tick(in VRTrackingData tracking)
+    private void Tick(in VRTrackingData tracking, in WorldTransform wt)
     {
         var pose = _animator.GetPose();
 
@@ -159,7 +163,7 @@ public partial class VRSkeletonPoseComponent : GameComponent
 
         if (tracking.HeadTracked)
         {
-            PoseBody(pose, tracking.Head);
+            PoseBody(pose, tracking.Head, wt);
         }
 
         if (tracking.LeftTracked)
@@ -179,11 +183,37 @@ public partial class VRSkeletonPoseComponent : GameComponent
         pose.Pipeline.MarkChanged(PoseStage.PostRagdollIK);
     }
 
-    private void PoseBody(PoseContainer.PoseReference pose, in RelativeTransform head)
+    private void PoseBody(PoseContainer.PoseReference pose, in RelativeTransform head, in WorldTransform wt)
     {
         var headTransform = head * _eyeToHead; //Head is ground truth
 
+        var bodyForwardLocal = Vector3.Forward;
+        if (_seatable.CurrentSeat == null)
+        {
+            var headForwardLocal = Vector3.Cross(Vector3.Up, head.Orientation.GetRight());
+            bodyForwardLocal = Vector3.Normalize(Vector3.ProjectOnPlane(WorldTransform.TransformDirectionInv(_bodyForwardWorld, wt), Vector3.Up));
+
+            if (!MathHelper.IsValid(bodyForwardLocal))
+                bodyForwardLocal = headForwardLocal;
+
+            var headDeviationLocal = Quaternion.CreateFromTwoVectors(bodyForwardLocal, headForwardLocal);
+            headDeviationLocal.GetAxisAngle(out _, out float deviation);
+
+            if (deviation > _character.MaxBodyDeviation)
+            {
+                float deviationRatio = _character.MaxBodyDeviation / deviation;
+                bodyForwardLocal = Quaternion.Slerp(Quaternion.Identity, headDeviationLocal, 1 - deviationRatio) * bodyForwardLocal;
+            }
+        }
+
+        _bodyForwardWorld = WorldTransform.TransformDirection(bodyForwardLocal, wt);
+        var bodyTurnLocal = Quaternion.CreateFromTwoVectors(Vector3.Forward, bodyForwardLocal);
+
         pose.SetRelative(_neck, _defaultPose.GetRelative(_neck));
+
+        RelativeTransform pelvis = pose.GetAbsolute(_pelvis);
+        pelvis.Orientation = bodyTurnLocal * pelvis.Orientation;
+        SetAbsolute(pose, _pelvis, pelvis);
         var bentNeck = headTransform.Orientation * Quaternion.Conjugate(_defaultPose.GetRelative(_head).Orientation);
         RelativeTransform straightNeck = pose.GetAbsolute(_neck);
         var neckOrientation = Quaternion.Normalize(Quaternion.Slerp(straightNeck.Orientation, bentNeck, _config.NeckRotationRatio));
@@ -205,7 +235,7 @@ public partial class VRSkeletonPoseComponent : GameComponent
         leftAnkle.Position += footOffset;
         rightAnkle.Position += footOffset;
 
-        RelativeTransform pelvis = pose.GetAbsolute(_pelvis);
+        pelvis = pose.GetAbsolute(_pelvis);
         pelvis.Position += bodyOffset;
 
         SetAbsolute(pose, _pelvis, pelvis); //Order matters

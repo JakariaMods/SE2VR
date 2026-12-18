@@ -74,6 +74,7 @@ public partial class VRHandsComponent : Component, IInSceneListener
     public RelativeTransform? RightHandOverride { get; private set; }
 
     private bool _leftGrabHeld;
+    private Vector3 _leftGrabPoint;
 
     [Component]
     private readonly VRPlaySpaceComponent _playSpace;
@@ -126,10 +127,11 @@ public partial class VRHandsComponent : Component, IInSceneListener
 
     private void UpdateInteraction(WorldTransform wt, RelativeTransform? rightHand, RelativeTransform? head)
     {
-        _heldTool = null;
+        var tool = _players.LocalPlayerController.GetTopControllable<ToolControllableComponent>();
 
-        bool wasTwoHanded = TwoHanded;
+        bool wasTwoHanded = TwoHanded && tool?.Entity == _heldTool;
         TwoHanded = false;
+        _heldTool = null;
         LeftHandOverride = null;
         RightHandOverride = null;
 
@@ -149,7 +151,7 @@ public partial class VRHandsComponent : Component, IInSceneListener
         {
             interactionRt = right * _tools.ControllerAim;
 
-            if (_players.LocalPlayerController.GetTopControllable<ToolControllableComponent>() is { } tool && tool.Entity.TryGet<ModelComponent>() is { } model)
+            if (tool != null && tool.Entity.TryGet<ModelComponent>() is { } model)
             {
                 var toolRt = (RelativeTransform)WorldTransform.GetRelativeTransform(tool.Data.GetWorldTransform(), wt);
 
@@ -165,10 +167,15 @@ public partial class VRHandsComponent : Component, IInSceneListener
                     {
                         var supportPosition = (toolRt * support.Transform).Position;
                         var leftGripPosition = (left * leftGrip).Position;
+                        bool grabbed = leftGrabPressed && Vector3.Distance(leftGripPosition, supportPosition) <= _physicsHands.GrabRadius;
 
-                        if (wasTwoHanded || (leftGrabPressed && Vector3.Distance(leftGripPosition, supportPosition) <= _physicsHands.GrabRadius))
+                        if (grabbed)
+                            _leftGrabPoint = RelativeTransform.TransformInv(leftGripPosition, toolRt);
+
+                        if (wasTwoHanded || grabbed)
                         {
-                            var swing = Quaternion.CreateFromTwoVectors(supportPosition - pivot, leftGripPosition - pivot);
+                            var grabPosition = RelativeTransform.Transform(_leftGrabPoint, toolRt);
+                            var swing = Quaternion.CreateFromTwoVectors(grabPosition - pivot, leftGripPosition - pivot);
 
                             if (!MathHelper.IsValid(swing))
                                 swing = Quaternion.Identity;
