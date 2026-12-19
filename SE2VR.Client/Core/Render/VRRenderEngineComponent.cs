@@ -82,6 +82,8 @@ public partial class VRRenderEngineComponent : EngineComponent, ISessionConfigur
         TemporalResourcePatch.Created += _eyeContext.Register; //Render thread
         TemporalResourcePatch.Disposed += _eyeContext.Unregister; //Render thread
         DrawContextsResetPatch.Reset += _eyeContext.ResetContexts; //Render thread
+        
+        VideoPlayerScreenViewModelPatch.OnVideoPlayingChanged += OnVideoPlayingChanged;
 
         uint width = 0, height = 0;
         OpenVR.System.GetRecommendedRenderTargetSize(ref width, ref height);
@@ -116,6 +118,7 @@ public partial class VRRenderEngineComponent : EngineComponent, ISessionConfigur
         TemporalResourcePatch.Created -= _eyeContext.Register;
         TemporalResourcePatch.Disposed -= _eyeContext.Unregister;
         DrawContextsResetPatch.Reset -= _eyeContext.ResetContexts;
+        VideoPlayerScreenViewModelPatch.OnVideoPlayingChanged -= OnVideoPlayingChanged;
 
         if (_vrOptions != null && !_vrOptions.CameraMode)
         {
@@ -126,6 +129,11 @@ public partial class VRRenderEngineComponent : EngineComponent, ISessionConfigur
 
             EngineOptionsStorageEngineComponent.NeedsUpdate?.Invoke();
         }
+    }
+
+    private void OnVideoPlayingChanged(bool playing)
+    {
+        OpenVR.Compositor?.FadeToColor(0, 0, 0, 0, playing ? 1 : 0, false);
     }
 
     private void OverrideCamera()

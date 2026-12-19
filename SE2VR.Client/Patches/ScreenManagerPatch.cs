@@ -12,31 +12,40 @@ namespace SE2VR.Client.Patches;
 [HarmonyPatch(typeof(ScreenManager), "OnMainWindowCreated")]
 public static class ScreenManagerPatch
 {
-    public static Window Window = null!;
+    private const string ROOT_PANEL = "RootPanel";
+    private const float UI_SCALE = 0.45f;
+
+    private static Window _window = null!;
 
     [HarmonyPrefix]
     public static void Prefix(Window mainWindow)
     {
-        Window = mainWindow;
+        _window = mainWindow;
 
         GameWindowPatch.OnCursorVisibleChanged += OnCursorVisibleChanged;
+        VideoPlayerScreenViewModelPatch.OnVideoPlayingChanged += OnVideoPlayingChanged;
         UpdateResolution();
     }
 
     public static void UpdateResolution()
     {
-        var rootPanel = Window.FindControl<Grid>("RootPanel")!;
-        if (GameWindowPatch.CursorVisible)
+        var rootPanel = _window.FindControl<Grid>(ROOT_PANEL)!;
+        if (GameWindowPatch.CursorVisible || VideoPlayerScreenViewModelPatch.VideoPlaying)
         {
             rootPanel.RenderTransform = null;
         }
         else
         {
-            rootPanel.RenderTransform = new ScaleTransform(0.45, 0.45);
+            //TODO #55 remove UI rescaling
+            rootPanel.RenderTransform = new ScaleTransform(UI_SCALE, UI_SCALE);
         }
     }
 
-    private static void OnCursorVisibleChanged(bool obj)
+    private static void OnVideoPlayingChanged(bool obj) => RequestUpdateResolution();
+
+    private static void OnCursorVisibleChanged(bool obj) => RequestUpdateResolution();
+
+    private static void RequestUpdateResolution()
     {
         if (Dispatcher.UIThread.CheckAccess())
             UpdateResolution();

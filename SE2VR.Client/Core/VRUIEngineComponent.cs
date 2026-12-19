@@ -10,7 +10,6 @@ using Keen.VRage.Library.Mathematics;
 using Keen.VRage.Library.Reflection.DependencyInjections;
 using Keen.VRage.UI.EngineComponents;
 using OpenVRAPI;
-using SE2VR.Client.Core.Render;
 using SE2VR.Client.Input;
 using SE2VR.Client.Patches;
 using SE2VR.Client.Wrappers;
@@ -126,7 +125,7 @@ public partial class VRUIEngineComponent : EngineComponent
 
         _headActivity = activity;
 
-        bool shouldBeVisible = _platform.Window.ShowCursor;
+        bool shouldBeVisible = _platform.Window.ShowCursor || VideoPlayerScreenViewModelPatch.VideoPlaying;
         _menuVisible = shouldBeVisible;
 
         if (shouldBeVisible)
