@@ -1,0 +1,68 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "SE2VR": "1.1.10.1",
+    "SE2VR.Client": "1.1.10.1",
+    "SE2VR.Simulation": "1.1.10.1",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "VRage:Keen.VRage.ContentPipeline.Definitions.PartialDefinitionDiff",
+  "$Value": {
+    "BaseDefinition": "c2dbc3fb-198f-4b71-b3c7-bb69f9d258ec",
+    "PartialDefinitionKind": "Override",
+    "Manipulator": {
+      "Dummies": {
+        "$DeltaEncoded": true,
+        "Keys": [
+          "4da5104c-0c0c-44ea-bfd6-b5cf8e65704d",
+          "3fbc771b-eea9-4207-be5d-4ab55029a840",
+          "6a1b4395-300b-4458-a975-eaf66722eaee",
+          "e625707f-b333-401f-8943-eead3cf5c877",
+          "7a2d3577-192c-49e3-80e9-7ed9d989ce9d",
+          "5258e59e-a202-4d83-9ddb-4fe027c9d8d9"
+        ],
+        "Changed": [
+          {
+            "Kind": "Insert",
+            "Index": 0,
+            "Value": {
+              "Name": "VRExitSeat",
+              "Transform": {
+                "Transform": {
+                  "Position": {
+                    "X": 0.125,
+                    "Y": -0.06,
+                    "Z": 0.1
+                  },
+                  "Orientation": {
+                    "X": 0,
+                    "Y": 0,
+                    "Z": 0,
+                    "W": 1
+                  }
+                },
+                "EulerHint": {
+                  "X": 0,
+                  "Y": 0,
+                  "Z": 0
+                }
+              },
+              "Scale": {
+                "X": 0.5,
+                "Y": 0.12,
+                "Z": 0.3
+              },
+              "Type": "c552bf15-e240-44df-a28e-b243400aafe2",
+              "SupportingFracture": null,
+              "HighlightSection": null
+            }
+          }
+        ],
+        "Removed": []
+      }
+    },
+    "DefinitionType": "VRage:Keen.VRage.Game.Components.Models.ModelComponentDefinition",
+    "PriorityOverride": false
+  }
+}

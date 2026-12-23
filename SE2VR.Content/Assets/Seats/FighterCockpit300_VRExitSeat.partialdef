@@ -1,0 +1,143 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "SE2VR": "1.1.10.1",
+    "SE2VR.Client": "1.1.10.1",
+    "SE2VR.Simulation": "1.1.10.1",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "VRage:Keen.VRage.ContentPipeline.Definitions.PartialDefinitionDiff",
+  "$Value": {
+    "BaseDefinition": "ff31ff0e-dd46-418b-8120-a6f0cfc4e47c",
+    "PartialDefinitionKind": "Override",
+    "Manipulator": {
+      "Dummies": {
+        "$DeltaEncoded": true,
+        "Keys": [
+          "f01dbf75-afcc-4cef-9d56-3c0342d6230c",
+          "11dda236-bc77-4c7d-9a8f-9e87a964e692",
+          "78eea916-40e5-4d5f-964b-6adf7a765abb",
+          "94bfa9af-665d-413a-87aa-e86c2a1d58ac",
+          "1067990c-f8b4-4b74-bf11-9915c3174f16",
+          "6709869e-9bed-41e3-8e8f-321bbc2ad5e9",
+          "b2589975-a802-4701-800e-e623cd199afe",
+          "adbda436-bc46-42e9-a23b-719c9bc19ff7",
+          "9634b82f-b51c-4913-b80f-93feea326707",
+          "485ad857-a6ee-4b95-bbdf-9e6e4eebf9f5",
+          "3c8f6e2a-1d47-4b9e-a5c0-7e2f9b8d4a61"
+        ],
+        "Changed": [
+          {
+            "Kind": "Insert",
+            "Index": 0,
+            "Value": {
+              "Name": "VRExitSeatLeft",
+              "Transform": {
+                "Transform": {
+                  "Position": {
+                    "X": -0.348,
+                    "Y": 0.74,
+                    "Z": 0.13
+                  },
+                  "Orientation": {
+                    "X": 0,
+                    "Y": 0,
+                    "Z": 0,
+                    "W": 1
+                  }
+                },
+                "EulerHint": {
+                  "X": 0,
+                  "Y": 0,
+                  "Z": 0
+                }
+              },
+              "Scale": {
+                "X": 0.2,
+                "Y": 0.66,
+                "Z": 0.94
+              },
+              "Type": "c552bf15-e240-44df-a28e-b243400aafe2",
+              "SupportingFracture": null,
+              "HighlightSection": null
+            }
+          },
+          {
+            "Kind": "Insert",
+            "Index": 9,
+            "Value": {
+              "Name": "VRExitSeatRight",
+              "Transform": {
+                "Transform": {
+                  "Position": {
+                    "X": 0.598,
+                    "Y": 0.74,
+                    "Z": 0.13
+                  },
+                  "Orientation": {
+                    "X": 0,
+                    "Y": 0,
+                    "Z": 0,
+                    "W": 1
+                  }
+                },
+                "EulerHint": {
+                  "X": 0,
+                  "Y": 0,
+                  "Z": 0
+                }
+              },
+              "Scale": {
+                "X": 0.2,
+                "Y": 0.66,
+                "Z": 0.94
+              },
+              "Type": "c552bf15-e240-44df-a28e-b243400aafe2",
+              "SupportingFracture": null,
+              "HighlightSection": null
+            }
+          },
+          {
+            "Kind": "Insert",
+            "Index": 10,
+            "Value": {
+              "Name": "VRExitSeat",
+              "Transform": {
+                "Transform": {
+                  "Position": {
+                    "X": 0.125,
+                    "Y": -0.04,
+                    "Z": 0.1
+                  },
+                  "Orientation": {
+                    "X": 0,
+                    "Y": 0,
+                    "Z": 0,
+                    "W": 1
+                  }
+                },
+                "EulerHint": {
+                  "X": 0,
+                  "Y": 0,
+                  "Z": 0
+                }
+              },
+              "Scale": {
+                "X": 0.5,
+                "Y": 0.12,
+                "Z": 0.35
+              },
+              "Type": "c552bf15-e240-44df-a28e-b243400aafe2",
+              "SupportingFracture": null,
+              "HighlightSection": null
+            }
+          }
+        ],
+        "Removed": []
+      }
+    },
+    "DefinitionType": "VRage:Keen.VRage.Game.Components.Models.ModelComponentDefinition",
+    "PriorityOverride": false
+  }
+}

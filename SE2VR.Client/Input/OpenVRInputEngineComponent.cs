@@ -137,7 +137,6 @@ public partial class OpenVRInputEngineComponent : Component, ISessionConfigurato
             new Guid("b065cbdb-e7c0-4fc5-a2b8-72278e042995"),
             new Guid("9a9cffa0-8648-41a2-8c86-458f4c704a76"),
             new Guid("7866c6f7-9b4a-4e19-ab7b-4ebf445ead8a"),
-            new Guid("72e61d01-ce14-41e2-968c-6518a35e5235"),
             new Guid("ceeca5da-e11a-4ea5-8a16-4823ebea418e"),
             new Guid("7dff0428-9066-423e-abb6-0561ffe02ce1"),
             new Guid("13be7633-2aea-4301-b875-7e11a7d12ddd"),

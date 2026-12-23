@@ -1,0 +1,21 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "SE2VR": "1.1.10.1",
+    "SE2VR.Client": "1.1.10.1",
+    "SE2VR.Simulation": "1.1.10.1",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Client.GameSystems.Interaction.UseActionDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "bbf7e329-df04-4307-9d9c-baec29887ce9",
+    "UseActionType": "SE2VR.Client:SE2VR.Client.GameSystems.Interaction.UseExitSeatAction",
+    "HighlightText": "BlankUseActionHighlightText",
+    "InputContextDefinition": "121f3ef3-bff0-45c6-bcb9-606f9966462b",
+    "InteractPrimary": "72e61d01-ce14-41e2-968c-6518a35e5235",
+    "InteractSecondary": "6207a6e9-aec1-47cd-a99f-7f7e19ca01f4",
+    "DepositNonEssentialItems": null,
+    "HighlightEffect": "9c36070a-6bad-40dc-9dc7-a8514e5e8657"
+  }
+}

@@ -34,6 +34,7 @@ using Keen.VRage.Physics.Queries;
 using SE2VR.Client.Configurations;
 using SE2VR.Client.Core;
 using SE2VR.Client.GameSystems;
+using SE2VR.Client.GameSystems.Interaction;
 using SE2VR.Client.Input;
 using Valve.VR;
 using Buffer = Keen.VRage.Library.Memory.Buffer;
@@ -292,6 +293,9 @@ public partial class VRInteractionComponent : Component, IInSceneListener
                     if (Vector3.IsZero(dummy.Scale) || !bindings.DummyTypesMap.TryGetValue(dummy.Type, out var definition))
                         continue;
 
+                    if (entity == character.TryGet<SeatableComponent>()?.CurrentSeat?.Entity && definition is UsePilotableActionDefinition)
+                        continue;
+
                     var mode = _config.GetMode(entity, definition) & allowed;
                     if (mode == VRInteractionMode.None)
                         continue;
@@ -320,6 +324,9 @@ public partial class VRInteractionComponent : Component, IInSceneListener
 
         static bool CanUse(Entity entity, ModelDummy dummy, UseActionDefinition definition)
         {
+            if (definition.UseActionType.Type == typeof(UseExitSeatAction))
+                return true;
+
             if (entity.TryGet<BreakableBlockComponent>()?.IsSupportingFractureDead(dummy) == true)
                 return false;
 

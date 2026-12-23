@@ -1,0 +1,29 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "SE2VR": "1.1.10.1",
+    "SE2VR.Client": "1.1.10.1",
+    "SE2VR.Simulation": "1.1.10.1",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "VRage:Keen.VRage.ContentPipeline.Definitions.PartialDefinitionDiff",
+  "$Value": {
+    "BaseDefinition": "67f792fb-986f-4e77-a7cb-effcbb91f24e",
+    "PartialDefinitionKind": "Override",
+    "Manipulator": {
+      "DummyTypesMap": {
+        "$DeltaEncoded": true,
+        "RemovedKeys": [],
+        "ModifiedKeys": [
+          {
+            "$Key": "c552bf15-e240-44df-a28e-b243400aafe2",
+            "$Value": "bbf7e329-df04-4307-9d9c-baec29887ce9"
+          }
+        ]
+      }
+    },
+    "DefinitionType": "Game2:Keen.Game2.Client.GameSystems.Interaction.UseActionBindingsDefinition",
+    "PriorityOverride": false
+  }
+}
