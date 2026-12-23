@@ -18,7 +18,8 @@
           "3e60405b-6457-4bc2-afa2-bec34f10754a",
           "83160864-dba3-4360-97ec-deac3b08fa70",
           "e2b9d6f1-7c43-4a85-b0e7-3f9a12c6d58b",
-          "fcbba2a0-4795-488b-9223-d87f6df90c40"
+          "fcbba2a0-4795-488b-9223-d87f6df90c40",
+          "f7d5f04f-76de-49c2-97ba-421429f7bcc7"
         ],
         "Changed": [
           {
@@ -44,6 +45,11 @@
           {
             "Kind": "Insert",
             "Index": 5,
+            "Value": null
+          },
+          {
+            "Kind": "Insert",
+            "Index": 6,
             "Value": null
           }
         ],

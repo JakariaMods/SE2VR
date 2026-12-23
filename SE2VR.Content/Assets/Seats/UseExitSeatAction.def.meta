@@ -13,7 +13,7 @@
     "InternalItems": [
       {
         "$Type": "VRage:Keen.VRage.ContentPipeline.Project.Structure.FileInfoMetaDataItem",
-        "FileHash": "/BIFlSEPGSBz5vFc52HaXQ=="
+        "FileHash": "eUp0/+X/PlZjI+CDkroS0w=="
       },
       {
         "$Type": "VRage:Keen.VRage.ContentPipeline.Project.Features.AssetProcessing.AssetProcessingMetaDataItem",
@@ -30,7 +30,7 @@
         },
         "Problems": [],
         "DependenciesHashes": [],
-        "AssetHash": "/BIFlSEPGSBz5vFc52HaXQ==",
+        "AssetHash": "eUp0/+X/PlZjI+CDkroS0w==",
         "OverrideDetachedState": false,
         "IgnoredErrors": "None"
       }

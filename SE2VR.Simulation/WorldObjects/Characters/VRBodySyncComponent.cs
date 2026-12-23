@@ -43,6 +43,17 @@ public partial class VRBodySyncComponent : GameComponent
         Data.Set(new VRBodySyncData { Body = tracking.Body });
     }
 
+    [BodySyncUpdate]
+    [DoesNotHave(typeof(TransformDriven))]
+    [DoesNotHave(typeof(SoftTransform))]
+    private void ApplyUnsimulated(in VRTrackingData tracking, Optional<VRBodySyncData> applied, Writable<WorldTransform> wt)
+    {
+        if (TryGetDelta(tracking, applied, out var delta))
+            wt.WritableValue = wt.Value * delta;
+
+        Data.Set(new VRBodySyncData { Body = tracking.Body });
+    }
+
     private static bool TryGetDelta(in VRTrackingData tracking, Optional<VRBodySyncData> applied, out RelativeTransform delta)
     {
         if (!applied.HasValue || applied.Value.Body.Equals(tracking.Body))

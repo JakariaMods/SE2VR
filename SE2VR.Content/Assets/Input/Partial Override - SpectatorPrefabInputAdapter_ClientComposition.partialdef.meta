@@ -1,9 +1,9 @@
 {
   "$Bundles": {
     "Game2": "4.1.1.97",
-    "SE2VR": "1.1.8.1",
-    "SE2VR.Client": "1.1.8.1",
-    "SE2VR.Simulation": "1.1.8.1",
+    "SE2VR": "1.1.10.1",
+    "SE2VR.Client": "1.1.10.1",
+    "SE2VR.Simulation": "1.1.10.1",
     "System.Runtime": "1.0.0.0",
     "VRage": "4.1.1.97"
   },
@@ -13,7 +13,7 @@
     "InternalItems": [
       {
         "$Type": "VRage:Keen.VRage.ContentPipeline.Project.Structure.FileInfoMetaDataItem",
-        "FileHash": "Nhvlxq8EcKP6Xp8K/qSnxw=="
+        "FileHash": "6WMKsnbSr26YQQBt4FyJ8g=="
       },
       {
         "$Type": "VRage:Keen.VRage.ContentPipeline.Project.Features.AssetProcessing.AssetProcessingMetaDataItem",
@@ -23,14 +23,14 @@
         },
         "ContentFiles": {
           "MainOutput": {
-            "FileHash": "GZoiINBu7pbZshOQ980+Jg==",
+            "FileHash": "R2+UM3mY4rBL3KnuE/URWw==",
             "FileName": "Partial Override - SpectatorPrefabInputAdapter_ClientComposition.def"
           },
           "AdditionalOutputs": []
         },
         "Problems": [],
         "DependenciesHashes": [],
-        "AssetHash": "Nhvlxq8EcKP6Xp8K/qSnxw==",
+        "AssetHash": "6WMKsnbSr26YQQBt4FyJ8g==",
         "OverrideDetachedState": false,
         "IgnoredErrors": "None"
       },

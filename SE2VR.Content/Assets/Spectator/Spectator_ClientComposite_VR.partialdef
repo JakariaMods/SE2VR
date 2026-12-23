@@ -1,0 +1,45 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "SE2VR.Simulation": "1.1.8.1",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "VRage:Keen.VRage.ContentPipeline.Definitions.PartialDefinitionDiff",
+  "$Value": {
+    "BaseDefinition": "1196d509-aad1-4125-9cbc-8a5065ef6554",
+    "PartialDefinitionKind": "Override",
+    "Manipulator": {
+      "TagSlots": {
+        "$DeltaEncoded": true,
+        "RemovedKeys": [],
+        "ModifiedKeys": [
+          {
+            "$Key": "VRBodySyncComponent",
+            "$Value": "d4e4f7f7-d27a-4523-ba2c-5f8ed59354d5"
+          }
+        ]
+      },
+      "Components": {
+        "$DeltaEncoded": true,
+        "Keys": [
+          "9503c7d3-b2d1-477f-85fd-61a08f4b76a5",
+          "d4e4f7f7-d27a-4523-ba2c-5f8ed59354d5"
+        ],
+        "Changed": [
+          {
+            "Kind": "Insert",
+            "Index": 1,
+            "Value": {
+              "Definition": null,
+              "Type": "SE2VR.Simulation:SE2VR.Simulation.WorldObjects.Characters.VRBodySyncComponent"
+            }
+          }
+        ],
+        "Removed": []
+      }
+    },
+    "DefinitionType": "VRage:Keen.VRage.DCS.Definitions.EntityCompositeDefinition",
+    "PriorityOverride": false
+  }
+}
