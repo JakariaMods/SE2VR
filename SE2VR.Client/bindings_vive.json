@@ -124,6 +124,16 @@
             {
                "inputs" : {
                   "click" : {
+                     "output" : "/actions/default/in/movedown"
+                  }
+               },
+               "mode" : "button",
+               "parameters" : {},
+               "path" : "/user/hand/right/input/trackpad"
+            },
+            {
+               "inputs" : {
+                  "click" : {
                      "output" : "/actions/default/in/inventory"
                   }
                },

@@ -123,6 +123,15 @@
         {
           "inputs": {
             "click": {
+              "output": "/actions/default/in/movedown"
+            }
+          },
+          "mode": "button",
+          "path": "/user/hand/right/input/joystick"
+        },
+        {
+          "inputs": {
+            "click": {
               "output": "/actions/default/in/speedboost"
             }
           },

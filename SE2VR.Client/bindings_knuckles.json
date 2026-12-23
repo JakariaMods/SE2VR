@@ -115,6 +115,15 @@
         {
           "inputs": {
             "click": {
+              "output": "/actions/default/in/movedown"
+            }
+          },
+          "mode": "button",
+          "path": "/user/hand/right/input/thumbstick"
+        },
+        {
+          "inputs": {
+            "click": {
               "output": "/actions/build/in/DeleteBlock"
             }
           },
